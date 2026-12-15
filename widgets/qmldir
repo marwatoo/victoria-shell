@@ -1,0 +1,8 @@
+FileRow FileRow.qml
+KdcButton KdcButton.qml
+KdcSwitch KdcSwitch.qml
+LayoutIcon LayoutIcon.qml
+NotifRow NotifRow.qml
+QrView QrView.qml
+RoundImage RoundImage.qml
+VolSlider VolSlider.qml

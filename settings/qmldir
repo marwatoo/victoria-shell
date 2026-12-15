@@ -1,0 +1,5 @@
+singleton SettingsApp SettingsApp.qml
+singleton SettingsBackup SettingsBackup.qml
+SettingsBody SettingsBody.qml
+SettingsWindowX11 SettingsWindowX11.qml
+SettingsWindowWayland SettingsWindowWayland.qml

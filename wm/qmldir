@@ -1,0 +1,16 @@
+singleton Autostart Autostart.qml
+singleton Binds Binds.qml
+singleton Dwm Dwm.qml
+singleton DwmHotkeys DwmHotkeys.qml
+singleton DwmKeys DwmKeys.qml
+singleton Hotkeys Hotkeys.qml
+singleton Mango Mango.qml
+singleton MangoConf MangoConf.qml
+singleton MangoHotkeys MangoHotkeys.qml
+singleton Picom Picom.qml
+singleton Startup Startup.qml
+singleton Toplevels Toplevels.qml
+singleton ToplevelsWayland ToplevelsWayland.qml
+singleton ToplevelsX11 ToplevelsX11.qml
+singleton Wm Wm.qml
+singleton XKb XKb.qml

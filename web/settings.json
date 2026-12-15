@@ -1,0 +1,6726 @@
+{
+ "version": 1,
+ "pages": [
+  {
+   "id": "appearance",
+   "title": "Appearance",
+   "group": "Shell",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Theme",
+     "desc": "",
+     "items": [
+      {
+       "type": "choice",
+       "title": "Theme",
+       "sub": "Applied at once to the bar, the popups, the lock screen and the settings window",
+       "key": "s.theme",
+       "optsFrom": "themes"
+      }
+     ]
+    },
+    {
+     "title": "Light and dark by the sun",
+     "desc": "Switches the theme at sunrise and sunset. It uses the same times as the night light (Display & Night light: your location, or the fixed times).",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Switch themes automatically",
+       "sub": "",
+       "key": "s.themeAuto"
+      },
+      {
+       "type": "choice",
+       "title": "Daytime theme",
+       "sub": "",
+       "key": "s.themeDay",
+       "if": [
+        "s.themeAuto"
+       ],
+       "optsFrom": "themes"
+      },
+      {
+       "type": "choice",
+       "title": "Night theme",
+       "sub": "",
+       "key": "s.themeNight",
+       "if": [
+        "s.themeAuto"
+       ],
+       "optsFrom": "themes"
+      }
+     ]
+    },
+    {
+     "title": "MangoWC colours",
+     "desc": "Window borders and the background colour are written to ~/.config/mango/theme.conf whenever the theme changes.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Follow the shell theme",
+       "sub": "Turn off to choose the colours yourself (saved in marwatu.conf)",
+       "key": "s.mangoFollowTheme"
+      },
+      {
+       "type": "color",
+       "title": "Background (root)",
+       "key": "m.@root",
+       "def": "#282a36",
+       "if": [
+        "!s.mangoFollowTheme"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Window border",
+       "key": "m.@border",
+       "def": "#44475a",
+       "if": [
+        "!s.mangoFollowTheme"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Focused border",
+       "key": "m.@focus",
+       "def": "#8a63d2",
+       "if": [
+        "!s.mangoFollowTheme"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Scratchpad border",
+       "key": "m.@scratchpad",
+       "def": "#bd93f9",
+       "if": [
+        "!s.mangoFollowTheme"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Urgent border",
+       "key": "m.@urgent",
+       "def": "#c73b4b",
+       "if": [
+        "!s.mangoFollowTheme"
+       ]
+      }
+     ],
+     "wm": "mango"
+    },
+    {
+     "title": "Foot terminal",
+     "desc": "Colours are written to ~/.config/foot/theme.ini whenever the theme changes (foot.ini gets an include= line once), so new windows start with the active theme and open ones are recoloured at once.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Follow the shell theme",
+       "sub": "Turn off to use the colours of your own foot.ini again",
+       "key": "s.footFollowTheme"
+      },
+      {
+       "type": "switch",
+       "title": "Recolour open terminals",
+       "sub": "Applies the theme at once to windows that are already open",
+       "key": "s.footLive"
+      }
+     ]
+    },
+    {
+     "title": "st terminal",
+     "desc": "Needs st built with the mango-theme patch. Colours are written to $XDG_RUNTIME_DIR/st-theme whenever the theme changes, and every open st window follows at once.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Follow the shell theme",
+       "sub": "Turn off to go back to the colours compiled into st (the file is removed)",
+       "key": "s.stFollowTheme"
+      }
+     ]
+    },
+    {
+     "title": "micro editor",
+     "desc": "Colours are written to ~/.config/micro/colorschemes/mango.micro whenever the theme changes (settings.json gets \"colorscheme\": \"mango\" once). New micro windows start with it and one that is already open reloads it by itself within a second.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Follow the shell theme",
+       "sub": "Turn off to get your previous colour scheme back",
+       "key": "s.microFollowTheme"
+      }
+     ]
+    },
+    {
+     "title": "Text and shape",
+     "desc": "",
+     "items": [
+      {
+       "type": "text",
+       "title": "Font",
+       "sub": "Has to be a Nerd Font: every icon is drawn with it. Empty = JetBrainsMonoNL NFP",
+       "key": "s.fontFamily",
+       "ph": "JetBrainsMonoNL NFP"
+      },
+      {
+       "type": "num",
+       "title": "Font size",
+       "sub": "",
+       "key": "s.fontSize",
+       "min": 10,
+       "max": 20,
+       "step": 1,
+       "unit": " px"
+      },
+      {
+       "type": "num",
+       "title": "Corner radius",
+       "sub": "",
+       "key": "s.radius",
+       "min": 0,
+       "max": 16,
+       "step": 1,
+       "unit": " px"
+      },
+      {
+       "type": "num",
+       "title": "Bar height",
+       "sub": "",
+       "key": "s.barHeight",
+       "min": 28,
+       "max": 52,
+       "step": 2,
+       "unit": " px"
+      }
+     ]
+    },
+    {
+     "title": "Mouse pointer",
+     "desc": "Read by mango when a window gets the pointer; some programs need a restart to notice.",
+     "items": [
+      {
+       "type": "text",
+       "title": "Cursor theme",
+       "sub": "A folder name from ~/.icons or /usr/share/icons",
+       "key": "m.cursor_theme",
+       "def": "default"
+      },
+      {
+       "type": "num",
+       "title": "Cursor size",
+       "sub": "",
+       "key": "m.cursor_size",
+       "min": 16,
+       "max": 64,
+       "step": 4,
+       "unit": " px",
+       "def": 24
+      }
+     ],
+     "wm": "mango"
+    },
+    {
+     "title": "Wallpaper",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Picture",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.wallpaperRandom",
+         "l": "Random picture"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "title": "Folder",
+       "sub": "Pictures are searched three levels deep. Empty = ~/Pictures/Wallpapers",
+       "key": "s.wallpaperDir",
+       "ph": "~/Pictures/Wallpapers"
+      },
+      {
+       "type": "choice",
+       "title": "Transition",
+       "sub": "Only awww / swww can cross-fade",
+       "key": "s.wallpaperTransition",
+       "wm": "mango",
+       "opts": [
+        {
+         "v": "fade",
+         "l": "Fade"
+        },
+        {
+         "v": "simple",
+         "l": "Simple"
+        },
+        {
+         "v": "wipe",
+         "l": "Wipe"
+        },
+        {
+         "v": "grow",
+         "l": "Grow"
+        },
+        {
+         "v": "center",
+         "l": "Center"
+        },
+        {
+         "v": "outer",
+         "l": "Outer"
+        },
+        {
+         "v": "any",
+         "l": "Any"
+        },
+        {
+         "v": "random",
+         "l": "Random"
+        },
+        {
+         "v": "none",
+         "l": "None"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Transition time",
+       "sub": "",
+       "key": "s.wallpaperDuration",
+       "min": 0.2,
+       "max": 5,
+       "step": 0.2,
+       "dec": 1,
+       "unit": " s",
+       "wm": "mango"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "title": "Top bar",
+   "group": "Shell",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Bar",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show the bar",
+       "sub": "Same as  qs ipc call bar toggle",
+       "key": "x.barVisible"
+      },
+      {
+       "type": "switch",
+       "title": "Translucent bar",
+       "sub": "See the wallpaper through the bar. Icons and text stay solid",
+       "key": "s.barTranslucent"
+      },
+      {
+       "type": "num",
+       "title": "Bar opacity",
+       "sub": "100 % = solid, lower = more see-through",
+       "key": "s.barOpacity",
+       "min": 20,
+       "max": 100,
+       "step": 5,
+       "unit": " %",
+       "if": [
+        "s.barTranslucent"
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Popup cards",
+       "sub": "Menus and panels that open under the bar (sound, calendar, launcher, quick settings...)",
+       "key": "s.cardMode",
+       "opts": [
+        {
+         "v": "follow",
+         "l": "Follow the bar"
+        },
+        {
+         "v": "solid",
+         "l": "Solid (100 %)"
+        },
+        {
+         "v": "custom",
+         "l": "Custom"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Card opacity",
+       "sub": "100 % = solid, lower = more see-through",
+       "key": "s.cardOpacity",
+       "min": 20,
+       "max": 100,
+       "step": 5,
+       "unit": " %",
+       "if": [
+        [
+         "s.cardMode",
+         "=",
+         "custom"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Workspaces",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Show",
+       "sub": "Auto: the icon on tags that are in use, the number on empty ones",
+       "key": "s.tagDisplay",
+       "opts": [
+        {
+         "v": "auto",
+         "l": "Auto"
+        },
+        {
+         "v": "icon",
+         "l": "Icons"
+        },
+        {
+         "v": "name",
+         "l": "Names"
+        },
+        {
+         "v": "both",
+         "l": "Icon + name"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "title": "Tag 1 icon",
+       "sub": "A glyph, or its code point (f0f94, U+F0F94)",
+       "key": "s.tagIcons.0",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         0
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 1 name",
+       "sub": "",
+       "key": "s.tagNames.0",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         0
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 2 icon",
+       "sub": "",
+       "key": "s.tagIcons.1",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         1
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 2 name",
+       "sub": "",
+       "key": "s.tagNames.1",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         1
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 3 icon",
+       "sub": "",
+       "key": "s.tagIcons.2",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         2
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 3 name",
+       "sub": "",
+       "key": "s.tagNames.2",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         2
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 4 icon",
+       "sub": "",
+       "key": "s.tagIcons.3",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         3
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 4 name",
+       "sub": "",
+       "key": "s.tagNames.3",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         3
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 5 icon",
+       "sub": "",
+       "key": "s.tagIcons.4",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         4
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 5 name",
+       "sub": "",
+       "key": "s.tagNames.4",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         4
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 6 icon",
+       "sub": "",
+       "key": "s.tagIcons.5",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         5
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 6 name",
+       "sub": "",
+       "key": "s.tagNames.5",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         5
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 7 icon",
+       "sub": "",
+       "key": "s.tagIcons.6",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         6
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 7 name",
+       "sub": "",
+       "key": "s.tagNames.6",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         6
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 8 icon",
+       "sub": "",
+       "key": "s.tagIcons.7",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         7
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 8 name",
+       "sub": "",
+       "key": "s.tagNames.7",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         7
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 9 icon",
+       "sub": "",
+       "key": "s.tagIcons.8",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         8
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 9 name",
+       "sub": "",
+       "key": "s.tagNames.8",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         8
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 10 icon",
+       "sub": "",
+       "key": "s.tagIcons.9",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         9
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 10 name",
+       "sub": "",
+       "key": "s.tagNames.9",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         9
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 11 icon",
+       "sub": "",
+       "key": "s.tagIcons.10",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         10
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 11 name",
+       "sub": "",
+       "key": "s.tagNames.10",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         10
+        ]
+       ],
+       "maxlen": 16
+      },
+      {
+       "type": "text",
+       "title": "Tag 12 icon",
+       "sub": "",
+       "key": "s.tagIcons.11",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         11
+        ]
+       ],
+       "maxlen": 12
+      },
+      {
+       "type": "text",
+       "title": "Tag 12 name",
+       "sub": "",
+       "key": "s.tagNames.11",
+       "ph": "default",
+       "if": [
+        [
+         "x.tagCount",
+         ">",
+         11
+        ]
+       ],
+       "maxlen": 16
+      }
+     ]
+    },
+    {
+     "title": "Modules",
+     "desc": "Choose what appears in the bar. A few only show up when they have something to say (privacy, updates, VPN, recording).",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Privacy indicator",
+       "sub": "Shows while an app uses the microphone, a camera or a screen share",
+       "key": "x.mod.privacy",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "privacy"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Package updates",
+       "sub": "Appears while updates are waiting",
+       "key": "x.mod.updates",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "updates"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Media player",
+       "sub": "Current track and controls",
+       "key": "x.mod.media",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "media"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Fold rare modules",
+       "sub": "Keep coffee, screenshot, clipboard and night light behind a chevron",
+       "key": "x.mod.extras",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "extras"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Keep awake",
+       "sub": "Stops the screen from blanking",
+       "key": "x.mod.caffeine",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "caffeine"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Screenshot",
+       "sub": "",
+       "key": "x.mod.shot",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "shot"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Clipboard history",
+       "sub": "",
+       "key": "x.mod.clip",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "clip"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Notifications",
+       "sub": "Bell with the unread count",
+       "key": "x.mod.notifs",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "notifs"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Night light",
+       "sub": "",
+       "key": "x.mod.nightlight",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "nightlight"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Phone",
+       "sub": "KDE Connect",
+       "key": "x.mod.kdc",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "kdc"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "LocalSend",
+       "sub": "Send and receive files and text with the LocalSend app. Also needs Settings > LocalSend > Enable",
+       "key": "x.mod.localsend",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "localsend"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "System monitor",
+       "sub": "CPU, memory and temperature. Click for graphs, disk and network",
+       "key": "x.mod.sysmon",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "sysmon"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Network speed",
+       "sub": "Download and upload speed",
+       "key": "x.mod.netspeed",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "netspeed"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "VPN indicator",
+       "sub": "Appears while a VPN, WireGuard or tailscale tunnel is up",
+       "key": "x.mod.vpn",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "vpn"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Brightness",
+       "sub": "Only on screens with a backlight",
+       "key": "x.mod.brightness",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "brightness"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Volume",
+       "sub": "",
+       "key": "x.mod.volume",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "volume"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Bluetooth",
+       "sub": "",
+       "key": "x.mod.bluetooth",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "bluetooth"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Keyboard layout",
+       "sub": "FR / MA ...",
+       "key": "x.mod.keyboard",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "keyboard"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Weather",
+       "sub": "Temperature and condition (wttr.in), click for details",
+       "key": "x.mod.weather",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "weather"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Clock",
+       "sub": "Click for the calendar, right click to switch time and date",
+       "key": "x.mod.clock",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "clock"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Battery",
+       "sub": "Only on laptops",
+       "key": "x.mod.battery",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "battery"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Network",
+       "sub": "",
+       "key": "x.mod.network",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "network"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "System tray",
+       "sub": "Icons of running apps",
+       "key": "x.mod.tray",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "tray"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Quick settings",
+       "sub": "One popup: Wi-Fi, Bluetooth, do not disturb, night light, caffeine, power profile, volume, brightness",
+       "key": "x.mod.quick",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "quick"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "QR code",
+       "sub": "Make a QR code from text or to share a Wi-Fi network. Right click = the network in use",
+       "key": "x.mod.qr",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "qr"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Lock button",
+       "sub": "Locks the screen with one click",
+       "key": "x.mod.lock",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "lock"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Power menu",
+       "sub": "Lock, log out, reboot, shut down",
+       "key": "x.mod.power",
+       "if": [
+        [
+         "x.avail",
+         "has",
+         "power"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Weather",
+     "desc": "Data from wttr.in through curl. Used by the Weather module above.",
+     "items": [
+      {
+       "type": "text",
+       "title": "City",
+       "sub": "Empty = guessed from your IP address. Example: Marrakesh, or  Paris,France",
+       "key": "s.weatherCity",
+       "ph": "Marrakesh"
+      },
+      {
+       "type": "seg",
+       "title": "Units",
+       "sub": "",
+       "key": "s.weatherUnits",
+       "opts": [
+        {
+         "v": "m",
+         "l": "Metric (°C, km/h)"
+        },
+        {
+         "v": "u",
+         "l": "US (°F, mph)"
+        }
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Refresh every",
+       "sub": "",
+       "key": "s.weatherMinutes",
+       "opts": [
+        {
+         "v": 15,
+         "l": "15 min"
+        },
+        {
+         "v": 30,
+         "l": "30 min"
+        },
+        {
+         "v": 60,
+         "l": "1 h"
+        },
+        {
+         "v": 180,
+         "l": "3 h"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Network speed",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show bits per second",
+       "sub": "Mb/s instead of MB/s, for the bar module and the system popup",
+       "key": "s.netspeedBits"
+      }
+     ]
+    },
+    {
+     "title": "Music bar",
+     "desc": "Small animated bars next to the media module while any player is playing. It is an animation, not a real spectrum.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Animate while music or video plays",
+       "sub": "",
+       "key": "s.musicBar"
+      },
+      {
+       "type": "seg",
+       "title": "Bars",
+       "sub": "",
+       "key": "s.musicBars",
+       "opts": [
+        {
+         "v": 3,
+         "l": "3"
+        },
+        {
+         "v": 4,
+         "l": "4"
+        },
+        {
+         "v": 5,
+         "l": "5"
+        },
+        {
+         "v": 6,
+         "l": "6"
+        },
+        {
+         "v": 8,
+         "l": "8"
+        }
+       ],
+       "if": [
+        "s.musicBar"
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Speed",
+       "sub": "",
+       "key": "s.musicSpeed",
+       "min": 0.5,
+       "max": 2,
+       "step": 0.1,
+       "dec": 1,
+       "unit": "×",
+       "slider": true,
+       "if": [
+        "s.musicBar"
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Colour",
+       "sub": "",
+       "key": "s.musicColor",
+       "opts": [
+        {
+         "v": "accent",
+         "l": "Blue"
+        },
+        {
+         "v": "light",
+         "l": "Light"
+        },
+        {
+         "v": "yellow",
+         "l": "Gold"
+        },
+        {
+         "v": "rainbow",
+         "l": "Rainbow"
+        }
+       ],
+       "if": [
+        "s.musicBar"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Shell",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Notify after a config reload",
+       "sub": "The bar reloads by itself when one of its files changes",
+       "key": "s.reloadToast"
+      },
+      {
+       "type": "actions",
+       "title": "Reload the shell",
+       "sub": "Same as right click on the gear in the bar",
+       "btns": [
+        {
+         "id": "a.reloadShell",
+         "l": "Reload"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "title": "Dock",
+   "group": "Shell",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Dock",
+     "desc": "A dock like Plank: your pinned apps, the apps that are running (with a dot), icons that grow under the pointer. Right click an icon for its menu. Key binding: qs ipc call dock toggle",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show the dock",
+       "sub": "",
+       "key": "s.dockEnabled"
+      },
+      {
+       "type": "seg",
+       "title": "Screens",
+       "sub": "Which monitors get a dock",
+       "key": "s.dockMonitors",
+       "opts": [
+        {
+         "v": "all",
+         "l": "All"
+        },
+        {
+         "v": "primary",
+         "l": "First one"
+        },
+        {
+         "v": "focused",
+         "l": "Focused one"
+        }
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Edge",
+       "sub": "",
+       "key": "s.dockPosition",
+       "opts": [
+        {
+         "v": "bottom",
+         "l": "Bottom"
+        },
+        {
+         "v": "left",
+         "l": "Left"
+        },
+        {
+         "v": "right",
+         "l": "Right"
+        }
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Alignment",
+       "sub": "Along that edge",
+       "key": "s.dockAlign",
+       "opts": [
+        {
+         "v": "start",
+         "l": "Start"
+        },
+        {
+         "v": "center",
+         "l": "Center"
+        },
+        {
+         "v": "end",
+         "l": "End"
+        }
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Hiding",
+       "sub": "Auto-hide: it slides away until the pointer touches the screen edge. When a window is open: it hides while the tags you look at have windows",
+       "key": "s.dockHide",
+       "opts": [
+        {
+         "v": "never",
+         "l": "Never"
+        },
+        {
+         "v": "auto",
+         "l": "Auto-hide"
+        },
+        {
+         "v": "dodge",
+         "l": "When a window is open"
+        }
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Keep windows clear of it",
+       "sub": "",
+       "key": "s.dockReserve",
+       "if": [
+        [
+         "s.dockHide",
+         "=",
+         "never"
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Show after",
+       "sub": "How long the pointer rests on the edge before the dock slides in",
+       "key": "s.dockShowDelay",
+       "min": 0,
+       "max": 2000,
+       "step": 50,
+       "unit": " ms",
+       "if": [
+        [
+         "s.dockHide",
+         "!=",
+         "never"
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Hide after",
+       "sub": "How long after the pointer leaves",
+       "key": "s.dockHideDelay",
+       "min": 0,
+       "max": 3000,
+       "step": 100,
+       "unit": " ms",
+       "if": [
+        [
+         "s.dockHide",
+         "!=",
+         "never"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Look",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Icon size",
+       "sub": "",
+       "key": "s.dockIconSize",
+       "min": 24,
+       "max": 96,
+       "step": 4,
+       "unit": " px",
+       "slider": true
+      },
+      {
+       "type": "switch",
+       "title": "Zoom under the pointer",
+       "sub": "",
+       "key": "s.dockZoom"
+      },
+      {
+       "type": "num",
+       "title": "Zoom",
+       "sub": "Size of the icon right under the pointer",
+       "key": "s.dockZoomPct",
+       "min": 110,
+       "max": 220,
+       "step": 10,
+       "unit": " %",
+       "slider": true,
+       "if": [
+        "s.dockZoom"
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Space between icons",
+       "sub": "",
+       "key": "s.dockSpacing",
+       "min": 0,
+       "max": 24,
+       "step": 2,
+       "unit": " px"
+      },
+      {
+       "type": "num",
+       "title": "Gap to the screen edge",
+       "sub": "",
+       "key": "s.dockMargin",
+       "min": 0,
+       "max": 48,
+       "step": 2,
+       "unit": " px"
+      },
+      {
+       "type": "num",
+       "title": "Panel opacity",
+       "sub": "",
+       "key": "s.dockOpacity",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": " %",
+       "slider": true
+      }
+     ]
+    },
+    {
+     "title": "Behavior",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Apps button",
+       "sub": "First icon of the dock, opens the launcher",
+       "key": "s.dockLauncher"
+      },
+      {
+       "type": "switch",
+       "title": "Show apps that are not pinned",
+       "sub": "Running apps get an icon while they run",
+       "key": "s.dockShowRunning"
+      },
+      {
+       "type": "switch",
+       "title": "Dot under running apps",
+       "sub": "One dot per window (three at most), the focused one is brighter",
+       "key": "s.dockIndicators"
+      },
+      {
+       "type": "switch",
+       "title": "App names",
+       "sub": "A label above the icon under the pointer",
+       "key": "s.dockLabels"
+      },
+      {
+       "type": "switch",
+       "title": "Bounce while an app starts",
+       "sub": "",
+       "key": "s.dockBounce"
+      }
+     ]
+    },
+    {
+     "title": "Applets",
+     "desc": "Small extras at the end of the dock, after the apps: a trash can, a clock, and separators to space things out. Right click one in the dock for its menu.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Trash applet",
+       "sub": "Click opens the trash, right click empties it",
+       "key": "x.applet.trash"
+      },
+      {
+       "type": "switch",
+       "title": "Clock applet",
+       "sub": "Analogue or digital: see the style below",
+       "key": "x.applet.clock"
+      },
+      {
+       "type": "seg",
+       "title": "Clock style",
+       "sub": "Uses the 12 / 24 hour and seconds settings of Date & time",
+       "key": "s.dockClockStyle",
+       "opts": [
+        {
+         "v": "analog",
+         "l": "Analogue"
+        },
+        {
+         "v": "digital",
+         "l": "Digital"
+        }
+       ],
+       "if": [
+        "x.applet.clock"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "switcher",
+   "title": "Alt+Tab",
+   "group": "Shell",
+   "wm": "mango",
+   "groups": [
+    {
+     "title": "Alt+Tab",
+     "desc": "A window switcher for Alt+Tab. Hold Alt and press Tab to step through the windows, let go of Alt to switch. Shift goes backwards, Esc cancels, a click picks. The key bindings are in your mango config (see mango/config.example.conf).",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Use the Alt+Tab switcher",
+       "sub": "",
+       "key": "s.switcherEnabled"
+      }
+     ]
+    },
+    {
+     "title": "Look",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Style",
+       "sub": "Icons only, or cards with the app icon, name and window title",
+       "key": "s.switcherStyle",
+       "opts": [
+        {
+         "v": "icons",
+         "l": "Icons"
+        },
+        {
+         "v": "thumbs",
+         "l": "Thumbnails"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Card width",
+       "sub": "",
+       "key": "s.switcherThumbW",
+       "min": 120,
+       "max": 360,
+       "step": 20,
+       "unit": " px",
+       "if": [
+        [
+         "s.switcherStyle",
+         "=",
+         "thumbs"
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Show after",
+       "sub": "A quick Alt+Tab that is let go before this just flips to the last window, without drawing anything",
+       "key": "s.switcherDelay",
+       "min": 0,
+       "max": 1000,
+       "step": 50,
+       "unit": " ms"
+      }
+     ]
+    },
+    {
+     "title": "What it steps through",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Cycle between",
+       "sub": "Apps: one stop per app, it raises that app's last used window. Alt+` then steps through the windows of the app you are in",
+       "key": "s.switcherCycle",
+       "opts": [
+        {
+         "v": "windows",
+         "l": "Windows"
+        },
+        {
+         "v": "apps",
+         "l": "Apps"
+        }
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Group windows by app",
+       "sub": "Windows of the same app sit next to each other instead of in last-used order",
+       "key": "s.switcherGroup",
+       "if": [
+        [
+         "s.switcherCycle",
+         "=",
+         "windows"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notifications",
+   "title": "Notifications",
+   "group": "Shell",
+   "wm": "",
+   "groups": [
+    {
+     "title": "History",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Group by app",
+       "sub": "In the notification center: one heading per app, click it to fold the group",
+       "key": "s.notifGroup"
+      },
+      {
+       "type": "num",
+       "title": "Notifications kept",
+       "sub": "",
+       "key": "s.notifHistory",
+       "min": 20,
+       "max": 500,
+       "step": 20
+      },
+      {
+       "type": "actions",
+       "title": "Clear the history",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.notifsClear",
+         "l": "Clear",
+         "danger": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "title": "Network",
+   "group": "Connectivity",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Wi-Fi",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Wi-Fi",
+       "sub": "",
+       "key": "x.wifi"
+      },
+      {
+       "type": "actions",
+       "title": "Look for networks",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.netScan",
+         "l": "Scan"
+        }
+       ],
+       "if": [
+        "x.wifi"
+       ]
+      },
+      {
+       "type": "list",
+       "list": "aps",
+       "title": "",
+       "empty": "No networks found yet. Tap Scan.",
+       "if": [
+        "x.wifi"
+       ],
+       "head": "Networks",
+       "sub": "Tap a network to connect. A saved network connects without asking again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bluetooth",
+   "title": "Bluetooth",
+   "group": "Connectivity",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Adapter",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Bluetooth",
+       "sub": "",
+       "key": "x.bt",
+       "if": [
+        "x.btAdapter"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Visible to other devices",
+       "sub": "Lets a phone or a laptop find this computer",
+       "key": "x.btVisible",
+       "if": [
+        "x.bt",
+        "x.btCanVis"
+       ]
+      },
+      {
+       "type": "list",
+       "list": "bt",
+       "title": "",
+       "empty": "No paired devices. Start a scan to find some.",
+       "if": [
+        "x.bt"
+       ],
+       "head": "Devices",
+       "sub": "Connected devices first. Paired devices connect with one tap; new ones show up while a scan is running."
+      },
+      {
+       "type": "actions",
+       "title": "Look for new devices",
+       "sub": "",
+       "if": [
+        "x.bt"
+       ],
+       "btns": [
+        {
+         "id": "a.btScan",
+         "l": "Scan / Stop"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kdeconnect",
+   "title": "KDE Connect",
+   "group": "Connectivity",
+   "wm": "",
+   "groups": [
+    {
+     "title": "KDE Connect",
+     "desc": "The phone module talks to the KDE Connect app on your phone through a small Python script (Config.kdcScript). It shares its identity with GSConnect, so run only one of the two.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Enable the phone module",
+       "sub": "Shows the phone in the bar and starts the KDE Connect helper",
+       "key": "s.kdcEnabled"
+      }
+     ]
+    },
+    {
+     "title": "Status",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Restart the helper",
+       "sub": "Use it after installing KDE Connect on the phone or stopping GSConnect",
+       "btns": [
+        {
+         "id": "a.kdcRestart",
+         "l": "Restart"
+        }
+       ]
+      }
+     ],
+     "if": [
+      "s.kdcEnabled"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "localsend",
+   "title": "LocalSend",
+   "group": "Connectivity",
+   "wm": "",
+   "groups": [
+    {
+     "title": "LocalSend",
+     "desc": "Send files, folders and text to the LocalSend app on phones and computers on the same network, and receive from them. No internet and no account needed.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Enable LocalSend",
+       "sub": "Starts the LocalSend service and shows it in the bar. While it is on, other devices on the network can see this computer",
+       "key": "s.localsendEnabled"
+      }
+     ]
+    },
+    {
+     "title": "Status",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Look for devices",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.lsScan",
+         "l": "Scan"
+        },
+        {
+         "id": "a.lsRestart",
+         "l": "Restart"
+        }
+       ]
+      }
+     ],
+     "if": [
+      "s.localsendEnabled"
+     ]
+    },
+    {
+     "title": "Receiving",
+     "desc": "A PIN is the password of LocalSend: whoever wants to send you something must type it first. It is kept in settings.json in the bar's state folder, so it is part of a settings backup.",
+     "items": [
+      {
+       "type": "seg",
+       "title": "When something is sent to you",
+       "sub": "",
+       "key": "s.localsendAccept",
+       "opts": [
+        {
+         "v": "ask",
+         "l": "Ask me"
+        },
+        {
+         "v": "auto",
+         "l": "Save at once"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "title": "PIN",
+       "sub": "Empty = no PIN. Senders are blocked for a while after 3 wrong tries",
+       "key": "s.localsendPin",
+       "ph": "no PIN",
+       "password": true
+      },
+      {
+       "type": "text",
+       "title": "Save files in",
+       "sub": "Empty = ~/Downloads",
+       "key": "s.localsendDir",
+       "ph": "~/Downloads"
+      }
+     ]
+    },
+    {
+     "title": "This device",
+     "desc": "Changing the name, the port or encryption restarts the service.",
+     "items": [
+      {
+       "type": "text",
+       "title": "Name shown to others",
+       "sub": "Empty = this computer's host name",
+       "key": "s.localsendAlias",
+       "ph": ""
+      },
+      {
+       "type": "switch",
+       "title": "Encrypt transfers (HTTPS)",
+       "sub": "Needs openssl once, to make this computer's certificate. Without it the service falls back to plain HTTP",
+       "key": "s.localsendHttps"
+      },
+      {
+       "type": "num",
+       "title": "Port",
+       "sub": "53317 is what every LocalSend app uses. Change it only if the LocalSend app runs on this computer too (then use another port here and add this computer by IP address elsewhere)",
+       "key": "s.localsendPort",
+       "ph": "53317",
+       "min": 1024,
+       "max": 65535,
+       "step": 1,
+       "int": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "display",
+   "title": "Display & Night light",
+   "group": "Devices",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Brightness",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Screen brightness",
+       "sub": "",
+       "key": "x.bri",
+       "min": 2,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "slider": true,
+       "if": [
+        "x.briAvail"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Fade to the new brightness",
+       "sub": "The screen glides to the value instead of jumping (about 0.2 s)",
+       "key": "s.briSmooth",
+       "if": [
+        "x.briAvail"
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Step per key press",
+       "sub": "For  qs ipc call brightness up / down  and the mouse wheel over the bar",
+       "key": "s.briStep",
+       "opts": [
+        {
+         "v": 2,
+         "l": "2%"
+        },
+        {
+         "v": 5,
+         "l": "5%"
+        },
+        {
+         "v": 10,
+         "l": "10%"
+        }
+       ],
+       "if": [
+        "x.briAvail"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Night light",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Mode",
+       "sub": "",
+       "key": "x.nlMode",
+       "opts": [
+        {
+         "v": "auto",
+         "l": "Automatic"
+        },
+        {
+         "v": "on",
+         "l": "Always on"
+        },
+        {
+         "v": "off",
+         "l": "Off"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Night colour temperature",
+       "sub": "Lower = warmer",
+       "key": "x.nlTemp",
+       "min": 2000,
+       "max": 5500,
+       "step": 50,
+       "unit": " K",
+       "slider": true
+      },
+      {
+       "type": "switch",
+       "title": "Follow sunrise and sunset",
+       "sub": "Uses your coordinates instead of fixed times",
+       "key": "x.nlLoc"
+      },
+      {
+       "type": "text",
+       "title": "Latitude",
+       "sub": "North is positive, for example 48.85",
+       "key": "s.nlLat",
+       "if": [
+        "x.nlLoc"
+       ],
+       "re": "^-?\\d{1,2}(\\.\\d+)?$"
+      },
+      {
+       "type": "text",
+       "title": "Longitude",
+       "sub": "East is positive, for example 2.35",
+       "key": "s.nlLon",
+       "if": [
+        "x.nlLoc"
+       ],
+       "re": "^-?\\d{1,3}(\\.\\d+)?$"
+      },
+      {
+       "type": "text",
+       "title": "Night starts at",
+       "sub": "",
+       "key": "s.nlNight",
+       "ph": "19:30",
+       "if": [
+        "!x.nlLoc"
+       ],
+       "re": "^([01]?\\d|2[0-3]):[0-5]\\d$"
+      },
+      {
+       "type": "text",
+       "title": "Night ends at",
+       "sub": "",
+       "key": "s.nlDay",
+       "ph": "07:00",
+       "if": [
+        "!x.nlLoc"
+       ],
+       "re": "^([01]?\\d|2[0-3]):[0-5]\\d$"
+      },
+      {
+       "type": "num",
+       "title": "Fade time",
+       "sub": "How long the change between day and night takes",
+       "key": "s.nlFade",
+       "mul": 60,
+       "min": 0,
+       "max": 120,
+       "step": 5,
+       "unit": " min",
+       "wm": "mango"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sound",
+   "title": "Sound",
+   "group": "Devices",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Output",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Volume",
+       "sub": "",
+       "key": "x.vol",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "slider": true
+      },
+      {
+       "type": "switch",
+       "title": "Mute",
+       "sub": "",
+       "key": "x.muted"
+      },
+      {
+       "type": "choice",
+       "title": "Output device",
+       "sub": "",
+       "key": "x.sink",
+       "optsFrom": "sinks"
+      }
+     ]
+    },
+    {
+     "title": "Input",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Microphone volume",
+       "sub": "",
+       "key": "x.mic",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "slider": true
+      },
+      {
+       "type": "switch",
+       "title": "Mute the microphone",
+       "sub": "",
+       "key": "x.micMuted"
+      },
+      {
+       "type": "choice",
+       "title": "Input device",
+       "sub": "",
+       "key": "x.source",
+       "optsFrom": "sources"
+      }
+     ]
+    },
+    {
+     "title": "Keys",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Volume key step",
+       "sub": "Used by  qs ipc call audio up / down.  Bind those instead of setvol.sh in config.conf to use this step",
+       "key": "s.volumeStep",
+       "opts": [
+        {
+         "v": 1,
+         "l": "1%"
+        },
+        {
+         "v": 2,
+         "l": "2%"
+        },
+        {
+         "v": 5,
+         "l": "5%"
+        },
+        {
+         "v": 10,
+         "l": "10%"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "input",
+   "title": "Keyboard & Mouse",
+   "group": "Devices",
+   "wm": "mango",
+   "groups": [
+    {
+     "title": "Keyboard",
+     "desc": "mango reads the keyboard options when it starts: log out and in again after changing the layouts. The layout names shown in the bar popup come from Config.keyboardLayouts.",
+     "items": [
+      {
+       "type": "text",
+       "title": "Layouts",
+       "sub": "Comma separated xkb layouts, for example  fr,ma  or  us,de",
+       "key": "m.xkb_rules_layout",
+       "def": "us"
+      },
+      {
+       "type": "choice",
+       "title": "Switch layout with",
+       "sub": "",
+       "key": "x.xkbSwitch",
+       "opts": [
+        {
+         "v": "",
+         "l": "None"
+        },
+        {
+         "v": "grp:caps_toggle",
+         "l": "Caps Lock"
+        },
+        {
+         "v": "grp:alt_shift_toggle",
+         "l": "Alt + Shift"
+        },
+        {
+         "v": "grp:ctrl_shift_toggle",
+         "l": "Ctrl + Shift"
+        },
+        {
+         "v": "grp:win_space_toggle",
+         "l": "Super + Space"
+        },
+        {
+         "v": "grp:alt_space_toggle",
+         "l": "Alt + Space"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Repeat rate",
+       "sub": "Characters per second while a key is held",
+       "key": "m.repeat_rate",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "unit": " /s",
+       "def": 25
+      },
+      {
+       "type": "num",
+       "title": "Repeat delay",
+       "sub": "Time before a held key starts repeating",
+       "key": "m.repeat_delay",
+       "min": 100,
+       "max": 1000,
+       "step": 50,
+       "unit": " ms",
+       "def": 600
+      },
+      {
+       "type": "switch",
+       "title": "Num Lock on at start",
+       "sub": "",
+       "key": "m.numlockon",
+       "def": false
+      }
+     ]
+    },
+    {
+     "title": "Touchpad",
+     "desc": "These options are only read when mango starts: log out and in again to apply them.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Tap to click",
+       "sub": "",
+       "key": "m.tap_to_click",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Tap and drag",
+       "sub": "",
+       "key": "m.tap_and_drag",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Drag lock",
+       "sub": "Keep dragging after lifting the finger for a moment",
+       "key": "m.drag_lock",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Natural scrolling",
+       "sub": "Content follows the fingers",
+       "key": "m.trackpad_natural_scrolling",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Disable while typing",
+       "sub": "",
+       "key": "m.disable_while_typing",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Left handed",
+       "sub": "",
+       "key": "m.left_handed",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Middle button emulation",
+       "sub": "Press both buttons to middle click",
+       "key": "m.middle_button_emulation",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Turn the touchpad off",
+       "sub": "",
+       "key": "m.disable_trackpad",
+       "def": false
+      }
+     ]
+    },
+    {
+     "title": "Mouse",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Natural scrolling",
+       "sub": "",
+       "key": "m.mouse_natural_scrolling",
+       "def": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "title": "Power & Battery",
+   "group": "Devices",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Power mode",
+     "desc": "Needs power-profiles-daemon.",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Profile now",
+       "sub": "A profile picked here stays until the charger changes (with the automatic mode below)",
+       "key": "x.profile",
+       "optsFrom": "profiles"
+      },
+      {
+       "type": "switch",
+       "title": "Follow the charger automatically",
+       "sub": "One profile while plugged in, another on battery",
+       "key": "s.powerAuto"
+      },
+      {
+       "type": "seg",
+       "title": "Plugged in",
+       "sub": "",
+       "key": "s.powerPlugged",
+       "opts": [
+        {
+         "v": "balanced",
+         "l": "Balanced"
+        },
+        {
+         "v": "performance",
+         "l": "Performance"
+        }
+       ],
+       "if": [
+        "s.powerAuto"
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "On battery",
+       "sub": "",
+       "key": "s.powerBattery",
+       "opts": [
+        {
+         "v": "balanced",
+         "l": "Balanced"
+        },
+        {
+         "v": "power-saver",
+         "l": "Saver"
+        }
+       ],
+       "if": [
+        "s.powerAuto"
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Power saver at or below",
+       "sub": "",
+       "key": "s.powerLow",
+       "opts": [
+        {
+         "v": 0,
+         "l": "Off"
+        },
+        {
+         "v": 10,
+         "l": "10%"
+        },
+        {
+         "v": 20,
+         "l": "20%"
+        },
+        {
+         "v": 30,
+         "l": "30%"
+        }
+       ],
+       "if": [
+        "s.powerAuto"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Battery",
+     "desc": "Messages come through the notification center. Set a value to 0 to switch it off.",
+     "items": [
+      {
+       "type": "num",
+       "title": "“Battery low” at",
+       "sub": "",
+       "key": "s.batteryWarn",
+       "min": 0,
+       "max": 50,
+       "step": 1,
+       "unit": "%"
+      },
+      {
+       "type": "num",
+       "title": "“Critically low” at",
+       "sub": "",
+       "key": "s.batteryCritical",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "unit": "%"
+      },
+      {
+       "type": "num",
+       "title": "Suspend by itself at",
+       "sub": "",
+       "key": "s.batterySuspend",
+       "min": 0,
+       "max": 15,
+       "step": 1,
+       "unit": "%"
+      },
+      {
+       "type": "num",
+       "title": "Tell me when charging reaches",
+       "sub": "Handy if you stop the charge at 80%",
+       "key": "s.chargeNotify",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "%"
+      }
+     ],
+     "if": [
+      "x.hasBat"
+     ]
+    },
+    {
+     "title": "Lock screen",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Use the built-in lock screen",
+       "sub": "",
+       "key": "s.lockBuiltin"
+      },
+      {
+       "type": "seg",
+       "title": "Lock when idle for",
+       "sub": "Playing video or the coffee cup in the bar stops it from locking",
+       "key": "s.lockIdleMin",
+       "opts": [
+        {
+         "v": 0,
+         "l": "Never"
+        },
+        {
+         "v": 1,
+         "l": "1 min"
+        },
+        {
+         "v": 2,
+         "l": "2 min"
+        },
+        {
+         "v": 5,
+         "l": "5 min"
+        },
+        {
+         "v": 10,
+         "l": "10 min"
+        },
+        {
+         "v": 15,
+         "l": "15 min"
+        },
+        {
+         "v": 30,
+         "l": "30 min"
+        }
+       ],
+       "if": [
+        "s.lockBuiltin"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Lock on suspend, lid close and “loginctl lock-session”",
+       "sub": "Listens to logind (needs dbus-monitor and systemd-inhibit)",
+       "key": "s.lockOnLogind",
+       "if": [
+        "s.lockBuiltin"
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Lock now",
+       "sub": "Key binding:  qs -c victoria-shell ipc call lock lock",
+       "btns": [
+        {
+         "id": "a.lockNow",
+         "l": "Lock"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Lock screen: background",
+     "desc": "A picture behind the clock, blurred and tinted. Without a picture the screen is the plain tint colour.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show a picture",
+       "sub": "Your own picture below, or the wallpaper picked in Appearance",
+       "key": "s.lockWallpaper"
+      },
+      {
+       "type": "text",
+       "title": "Picture",
+       "sub": "Empty = the current wallpaper",
+       "key": "s.lockImage",
+       "ph": "~/Pictures/lock.jpg",
+       "if": [
+        "s.lockWallpaper"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Blur the picture",
+       "sub": "",
+       "key": "s.lockBlur",
+       "if": [
+        "s.lockWallpaper"
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Blur strength",
+       "sub": "",
+       "key": "s.lockBlurAmount",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "slider": true,
+       "if": [
+        "s.lockWallpaper",
+        "s.lockBlur"
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Tint over the picture",
+       "sub": "0% shows the picture as it is, 100% hides it",
+       "key": "s.lockDim",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "slider": true,
+       "if": [
+        "s.lockWallpaper"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Tint / background colour",
+       "sub": "Empty = the theme background",
+       "key": "s.lockTint",
+       "empty": true
+      }
+     ],
+     "if": [
+      "s.lockBuiltin"
+     ]
+    },
+    {
+     "title": "Lock screen: text and picture",
+     "desc": "The account picture is read from  ~/.face.icon  (then  ~/.face  and the AccountsService picture). Without one, the first letter of your user name is shown.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show the clock",
+       "sub": "",
+       "key": "s.lockShowClock"
+      },
+      {
+       "type": "num",
+       "title": "Clock size",
+       "sub": "",
+       "key": "s.lockClockSize",
+       "min": 40,
+       "max": 200,
+       "step": 4,
+       "unit": " px",
+       "slider": true,
+       "if": [
+        "s.lockShowClock"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Bold clock",
+       "sub": "",
+       "key": "s.lockClockBold",
+       "if": [
+        "s.lockShowClock"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Show seconds",
+       "sub": "",
+       "key": "s.lockClockSeconds",
+       "if": [
+        "s.lockShowClock"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Clock colour",
+       "sub": "Empty = the theme's strong text colour",
+       "key": "s.lockClockColor",
+       "empty": true,
+       "if": [
+        "s.lockShowClock"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Show the date",
+       "sub": "",
+       "key": "s.lockShowDate"
+      },
+      {
+       "type": "text",
+       "title": "Date format",
+       "sub": "Qt format: dddd = weekday, d = day, MMMM = month, yyyy = year",
+       "key": "s.lockDateFormat",
+       "ph": "dddd, d MMMM",
+       "if": [
+        "s.lockShowDate"
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Text colour",
+       "sub": "Date, user name, hints and the buttons at the bottom. Empty = the theme text colour",
+       "key": "s.lockTextColor",
+       "empty": true
+      },
+      {
+       "type": "switch",
+       "title": "Show the account picture",
+       "sub": "",
+       "key": "s.lockShowAvatar"
+      },
+      {
+       "type": "num",
+       "title": "Picture size",
+       "sub": "",
+       "key": "s.lockAvatarSize",
+       "min": 48,
+       "max": 180,
+       "step": 4,
+       "unit": " px",
+       "slider": true,
+       "if": [
+        "s.lockShowAvatar"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Show the user name",
+       "sub": "",
+       "key": "s.lockShowUser"
+      },
+      {
+       "type": "text",
+       "title": "Password field text",
+       "sub": "What the empty field says",
+       "key": "s.lockHint",
+       "ph": "Password"
+      },
+      {
+       "type": "switch",
+       "title": "Show keyboard, battery and power buttons",
+       "sub": "The row at the bottom of the screen",
+       "key": "s.lockShowBottom"
+      },
+      {
+       "type": "switch",
+       "title": "Show the battery level",
+       "sub": "",
+       "key": "s.lockShowBattery",
+       "if": [
+        "s.lockShowBottom"
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Show media controls",
+       "sub": "Previous, play / pause and next, with the title, while a player is open",
+       "key": "s.lockShowMedia"
+      },
+      {
+       "type": "switch",
+       "title": "Show unread notifications",
+       "sub": "How many are waiting. The text of a message is never shown on the lock screen",
+       "key": "s.lockNotifs"
+      },
+      {
+       "type": "switch",
+       "title": "Include the app names",
+       "sub": "Off: only the number is shown",
+       "key": "s.lockNotifNames",
+       "if": [
+        "s.lockNotifs"
+       ]
+      }
+     ],
+     "if": [
+      "s.lockBuiltin"
+     ]
+    },
+    {
+     "title": "Sleep and lock",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Keep the screen awake",
+       "sub": "Same as the coffee cup in the bar",
+       "key": "x.caffeine"
+      },
+      {
+       "type": "switch",
+       "title": "Lock the screen before suspend",
+       "sub": "So the session is locked when the computer wakes up",
+       "key": "s.lockBeforeSuspend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "datetime",
+   "title": "Date & Time",
+   "group": "System",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Bar clock",
+     "desc": "How the clock in the bar and the calendar popup look.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "24-hour time",
+       "sub": "",
+       "key": "s.clock24"
+      },
+      {
+       "type": "switch",
+       "title": "Show seconds",
+       "sub": "",
+       "key": "s.clockSeconds"
+      },
+      {
+       "type": "choice",
+       "title": "Date format",
+       "sub": "Shown after a right click on the clock",
+       "key": "s.dateFormat",
+       "opts": [
+        {
+         "v": "ddd d MMM",
+         "l": "ddd d MMM",
+         "fmt": "ddd d MMM"
+        },
+        {
+         "v": "ddd dd/MM",
+         "l": "ddd dd/MM",
+         "fmt": "ddd dd/MM"
+        },
+        {
+         "v": "d MMMM",
+         "l": "d MMMM",
+         "fmt": "d MMMM"
+        },
+        {
+         "v": "dd/MM/yyyy",
+         "l": "dd/MM/yyyy",
+         "fmt": "dd/MM/yyyy"
+        },
+        {
+         "v": "yyyy-MM-dd",
+         "l": "yyyy-MM-dd",
+         "fmt": "yyyy-MM-dd"
+        },
+        {
+         "v": "MMM d",
+         "l": "MMM d",
+         "fmt": "MMM d"
+        }
+       ]
+      },
+      {
+       "type": "seg",
+       "title": "Week starts on",
+       "sub": "",
+       "key": "s.weekStart",
+       "opts": [
+        {
+         "v": "mon",
+         "l": "Monday"
+        },
+        {
+         "v": "sun",
+         "l": "Sunday"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "System time",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Set the time automatically",
+       "sub": "Uses network time (NTP)",
+       "key": "x.ntp",
+       "if": [
+        "x.ntpKnown"
+       ]
+      },
+      {
+       "type": "choice",
+       "title": "Change the time zone",
+       "sub": "Type part of a city or region, for example  casa  or  Paris",
+       "key": "x.tz",
+       "ph": "Search…",
+       "optsFrom": "zones"
+      },
+      {
+       "type": "text",
+       "title": "Set the time by hand",
+       "sub": "",
+       "key": "x.time",
+       "ph": "2026-11-22 18:30:00",
+       "if": [
+        "!x.ntp"
+       ],
+       "re": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2}(:\\d{2})?)?$",
+       "submit": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy & Clipboard",
+   "group": "System",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Clipboard history",
+     "desc": "History is kept in memory only, unless you switch on “Keep history after restart”. Keys, tokens and passwords matching Config.clipIgnore are never recorded.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Record the clipboard",
+       "sub": "Turn off to stop collecting new entries",
+       "key": "x.clipRec"
+      },
+      {
+       "type": "switch",
+       "title": "Keep copied images",
+       "sub": "Pictures join the history with a thumbnail (stored in ~/.cache/victoria-shell/clip)",
+       "key": "s.clipImages"
+      },
+      {
+       "type": "switch",
+       "title": "Keep history after restart",
+       "sub": "Saved as plain text in ~/.local/state/victoria-shell (private folder)",
+       "key": "s.clipPersist"
+      },
+      {
+       "type": "seg",
+       "title": "Forget entries older than",
+       "sub": "",
+       "key": "s.clipTtlHours",
+       "opts": [
+        {
+         "v": 1,
+         "l": "1 h"
+        },
+        {
+         "v": 6,
+         "l": "6 h"
+        },
+        {
+         "v": 24,
+         "l": "1 day"
+        },
+        {
+         "v": 72,
+         "l": "3 days"
+        },
+        {
+         "v": 0,
+         "l": "Never"
+        }
+       ],
+       "if": [
+        "s.clipPersist"
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Entries kept",
+       "sub": "",
+       "key": "s.clipMaxItems",
+       "min": 10,
+       "max": 300,
+       "step": 10
+      },
+      {
+       "type": "actions",
+       "title": "Clear the history",
+       "sub": "Pinned entries stay",
+       "btns": [
+        {
+         "id": "a.clipClear",
+         "l": "Clear",
+         "danger": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Microphone, camera and screen",
+     "desc": "The bar shows a badge while an app uses the microphone (amber) or a camera or screen share (red). Click it to see which apps. Use Config.privacyIgnore to skip an app.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Show the privacy indicator",
+       "sub": "",
+       "key": "x.mod.privacy"
+      }
+     ]
+    },
+    {
+     "title": "Screenshots",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Take one",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.shotRegion",
+         "l": "Region"
+        },
+        {
+         "id": "a.shotScreen",
+         "l": "Screen"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "title": "Clean",
+   "group": "System",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Clean now",
+     "desc": "Only your own files are touched. Deleted files do not go to the trash.",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Temporary files",
+       "sub": "Your files in /tmp and /var/tmp that nothing has touched for 10 minutes",
+       "btns": [
+        {
+         "id": "a.clean.tmp",
+         "l": "Clean",
+         "danger": true
+        }
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Core dumps",
+       "sub": "core.NNNN style files in your home folder",
+       "btns": [
+        {
+         "id": "a.clean.core",
+         "l": "Clean",
+         "danger": true
+        }
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Cache",
+       "sub": "Everything in ~/.cache except the bar's own icon cache",
+       "btns": [
+        {
+         "id": "a.clean.cache",
+         "l": "Clean",
+         "danger": true
+        }
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Trash",
+       "sub": "Empties the trash can for good",
+       "btns": [
+        {
+         "id": "a.clean.trash",
+         "l": "Clean",
+         "danger": true
+        }
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Clean everything above",
+       "sub": "Temporary files, core dumps, cache and trash in one go",
+       "btns": [
+        {
+         "id": "a.clean.all",
+         "l": "Clean",
+         "danger": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "At start-up",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Remove core dumps at start-up",
+       "sub": "Deletes core.<number> files (and real core dumps named core / core.xxx) from your home folder every time the bar starts",
+       "key": "s.cleanCoreStartup"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Applications",
+   "group": "System",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Terminal",
+     "desc": "",
+     "items": [
+      {
+       "type": "text",
+       "title": "Command",
+       "sub": "Used for programs that need a terminal (launcher, updates, editing files). Words are split on spaces",
+       "key": "s.terminal",
+       "ph": "st -e"
+      }
+     ]
+    },
+    {
+     "title": "File manager",
+     "desc": "The popup file manager (SUPER+SHIFT+e in your config).",
+     "items": [
+      {
+       "type": "text",
+       "title": "Starts in",
+       "sub": "",
+       "key": "s.filesStart",
+       "ph": "~"
+      },
+      {
+       "type": "switch",
+       "title": "Show hidden files",
+       "sub": "",
+       "key": "s.filesHidden"
+      },
+      {
+       "type": "seg",
+       "title": "Sort by",
+       "sub": "",
+       "key": "s.filesSort",
+       "opts": [
+        {
+         "v": "name",
+         "l": "Name"
+        },
+        {
+         "v": "size",
+         "l": "Size"
+        },
+        {
+         "v": "mtime",
+         "l": "Date"
+        },
+        {
+         "v": "ext",
+         "l": "Type"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Emoji picker",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Emojis per row",
+       "sub": "",
+       "key": "s.emojiCols",
+       "min": 5,
+       "max": 14,
+       "step": 1
+      },
+      {
+       "type": "switch",
+       "title": "Skin-tone variants",
+       "sub": "",
+       "key": "s.emojiTones"
+      },
+      {
+       "type": "switch",
+       "title": "Simple emojis only",
+       "sub": "Hide combined emojis, flags and keycaps",
+       "key": "s.emojiSimple"
+      }
+     ]
+    },
+    {
+     "title": "YouTube download",
+     "desc": "",
+     "items": [
+      {
+       "type": "text",
+       "title": "Save videos in",
+       "sub": "Empty = ~/Videos",
+       "key": "s.ytdlFolder",
+       "ph": "~/Videos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "windows",
+   "title": "Windows",
+   "group": "MangoWC",
+   "wm": "mango",
+   "groups": [
+    {
+     "title": "Gaps and borders",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Gap between windows (horizontal)",
+       "sub": "",
+       "key": "m.gappih",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": " px",
+       "def": 12
+      },
+      {
+       "type": "num",
+       "title": "Gap between windows (vertical)",
+       "sub": "",
+       "key": "m.gappiv",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": " px",
+       "def": 12
+      },
+      {
+       "type": "num",
+       "title": "Gap to the screen edge (horizontal)",
+       "sub": "",
+       "key": "m.gappoh",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": " px",
+       "def": 12
+      },
+      {
+       "type": "num",
+       "title": "Gap to the screen edge (vertical)",
+       "sub": "",
+       "key": "m.gappov",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": " px",
+       "def": 12
+      },
+      {
+       "type": "num",
+       "title": "Border width",
+       "sub": "",
+       "key": "m.borderpx",
+       "min": 0,
+       "max": 12,
+       "step": 1,
+       "unit": " px",
+       "def": 4
+      },
+      {
+       "type": "num",
+       "title": "Corner radius",
+       "sub": "",
+       "key": "m.border_radius",
+       "min": 0,
+       "max": 30,
+       "step": 1,
+       "unit": " px",
+       "def": 6
+      },
+      {
+       "type": "switch",
+       "title": "No gaps with a single window",
+       "sub": "",
+       "key": "m.smartgaps",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "No border with a single window",
+       "sub": "",
+       "key": "m.no_border_when_single",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "No rounded corners with a single window",
+       "sub": "",
+       "key": "m.no_radius_when_single",
+       "def": false
+      }
+     ]
+    },
+    {
+     "title": "Transparency",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Focused window",
+       "sub": "",
+       "key": "m.focused_opacity",
+       "min": 0.2,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 1
+      },
+      {
+       "type": "num",
+       "title": "Other windows",
+       "sub": "",
+       "key": "m.unfocused_opacity",
+       "min": 0.2,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 1
+      }
+     ]
+    },
+    {
+     "title": "Focus and moving",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Focus follows the mouse",
+       "sub": "",
+       "key": "m.sloppyfocus",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Move the pointer to the focused window",
+       "sub": "",
+       "key": "m.warpcursor",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Focus a window that asks for attention",
+       "sub": "",
+       "key": "m.focus_on_activate",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Focus can cross to another screen",
+       "sub": "",
+       "key": "m.focus_cross_monitor",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Focus can cross to another tag",
+       "sub": "",
+       "key": "m.focus_cross_tag",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Snap floating windows to edges",
+       "sub": "",
+       "key": "m.enable_floating_snap",
+       "def": false
+      },
+      {
+       "type": "num",
+       "title": "Snap distance",
+       "sub": "",
+       "key": "m.snap_distance",
+       "min": 5,
+       "max": 100,
+       "step": 5,
+       "unit": " px",
+       "def": 30,
+       "if": [
+        [
+         "m.enable_floating_snap",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Drag a tiled window onto another to swap",
+       "sub": "",
+       "key": "m.drag_tile_to_tile",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Visible windows do not block idle inhibit",
+       "sub": "Idle inhibit from windows that are not on screen is ignored",
+       "key": "m.idleinhibit_ignore_visible",
+       "def": false
+      }
+     ]
+    },
+    {
+     "title": "Blur",
+     "desc": "Costs GPU time. Tune it on a laptop on battery.",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Blur behind windows",
+       "sub": "",
+       "key": "m.blur",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Blur behind bars and popups",
+       "sub": "",
+       "key": "m.blur_layer",
+       "def": false,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Optimised blur",
+       "sub": "Caches the background: faster",
+       "key": "m.blur_optimized",
+       "def": true,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Passes",
+       "sub": "",
+       "key": "m.blur_params_num_passes",
+       "min": 1,
+       "max": 6,
+       "step": 1,
+       "def": 2,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Radius",
+       "sub": "",
+       "key": "m.blur_params_radius",
+       "min": 1,
+       "max": 20,
+       "step": 1,
+       "def": 5,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Noise",
+       "sub": "",
+       "key": "m.blur_params_noise",
+       "min": 0,
+       "max": 0.2,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 0.02,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Brightness",
+       "sub": "",
+       "key": "m.blur_params_brightness",
+       "min": 0.2,
+       "max": 1.5,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.9,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Contrast",
+       "sub": "",
+       "key": "m.blur_params_contrast",
+       "min": 0.2,
+       "max": 1.5,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.9,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Saturation",
+       "sub": "",
+       "key": "m.blur_params_saturation",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 1.2,
+       "if": [
+        [
+         "m.blur",
+         "def",
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Shadows",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Window shadows",
+       "sub": "",
+       "key": "m.shadows",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Shadows for bars and popups",
+       "sub": "",
+       "key": "m.layer_shadows",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Only floating windows",
+       "sub": "",
+       "key": "m.shadow_only_floating",
+       "def": true,
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Size",
+       "sub": "",
+       "key": "m.shadows_size",
+       "min": 0,
+       "max": 60,
+       "step": 2,
+       "unit": " px",
+       "def": 10,
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Blur",
+       "sub": "",
+       "key": "m.shadows_blur",
+       "min": 0,
+       "max": 60,
+       "step": 1,
+       "unit": " px",
+       "def": 15,
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Offset X",
+       "sub": "",
+       "key": "m.shadows_position_x",
+       "min": -30,
+       "max": 30,
+       "step": 1,
+       "unit": " px",
+       "def": 0,
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Offset Y",
+       "sub": "",
+       "key": "m.shadows_position_y",
+       "min": -30,
+       "max": 30,
+       "step": 1,
+       "unit": " px",
+       "def": 0,
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "color",
+       "title": "Shadow colour",
+       "sub": "",
+       "key": "m.shadowscolor",
+       "def": "0x000000ff",
+       "if": [
+        [
+         "m.shadows",
+         "def",
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Scratchpad",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Width",
+       "sub": "Share of the screen",
+       "key": "m.scratchpad_width_ratio",
+       "min": 0.3,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.8
+      },
+      {
+       "type": "num",
+       "title": "Height",
+       "sub": "",
+       "key": "m.scratchpad_height_ratio",
+       "min": 0.3,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.9
+      }
+     ]
+    },
+    {
+     "title": "Special colours",
+     "desc": "Border and background colours follow the theme (Appearance page).",
+     "items": [
+      {
+       "type": "color",
+       "title": "Drop target",
+       "sub": "",
+       "key": "m.dropcolor",
+       "def": "0x8FBA7C55"
+      },
+      {
+       "type": "color",
+       "title": "Split marker",
+       "sub": "",
+       "key": "m.splitcolor",
+       "def": "0xEB441EFF"
+      },
+      {
+       "type": "color",
+       "title": "Maximised window",
+       "sub": "",
+       "key": "m.maximizescreencolor",
+       "def": "0x89aa61ff"
+      },
+      {
+       "type": "color",
+       "title": "Pinned to all tags",
+       "sub": "",
+       "key": "m.globalcolor",
+       "def": "0xb153a7ff"
+      },
+      {
+       "type": "color",
+       "title": "Overlay",
+       "sub": "",
+       "key": "m.overlaycolor",
+       "def": "0x14a57cff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animations",
+   "title": "Animations",
+   "group": "MangoWC",
+   "wm": "mango",
+   "groups": [
+    {
+     "title": "Presets",
+     "desc": "",
+     "items": [
+      {
+       "type": "preset",
+       "title": "Preset",
+       "sub": "Sets the durations and the curves below in one go",
+       "presets": [
+        {
+         "l": "MARWATU",
+         "set": {
+          "m.animation_duration_move": 320,
+          "m.animation_duration_open": 340,
+          "m.animation_duration_tag": 300,
+          "m.animation_duration_close": 260,
+          "m.animation_duration_focus": 160,
+          "m.animation_curve_open": "0.22,1.0,0.36,1",
+          "m.animation_curve_move": "0.22,1.0,0.36,1",
+          "m.animation_curve_tag": "0.25,1.0,0.3,1",
+          "m.animation_curve_close": "0.32,0.72,0,1",
+          "m.animation_curve_focus": "0.25,0.8,0.25,1"
+         }
+        },
+        {
+         "l": "Snappy",
+         "set": {
+          "m.animation_duration_move": 200,
+          "m.animation_duration_open": 220,
+          "m.animation_duration_tag": 180,
+          "m.animation_duration_close": 160,
+          "m.animation_duration_focus": 100,
+          "m.animation_curve_open": "0.16,1,0.3,1",
+          "m.animation_curve_move": "0.16,1,0.3,1",
+          "m.animation_curve_tag": "0.16,1,0.3,1",
+          "m.animation_curve_close": "0.3,0,0.8,0.15",
+          "m.animation_curve_focus": "0.16,1,0.3,1"
+         }
+        },
+        {
+         "l": "Relaxed",
+         "set": {
+          "m.animation_duration_move": 450,
+          "m.animation_duration_open": 480,
+          "m.animation_duration_tag": 420,
+          "m.animation_duration_close": 380,
+          "m.animation_duration_focus": 220,
+          "m.animation_curve_open": "0.33,1,0.68,1",
+          "m.animation_curve_move": "0.33,1,0.68,1",
+          "m.animation_curve_tag": "0.33,1,0.68,1",
+          "m.animation_curve_close": "0.32,0.72,0,1",
+          "m.animation_curve_focus": "0.33,1,0.68,1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Animations",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Animate windows",
+       "sub": "",
+       "key": "m.animations",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Animate bars and popups",
+       "sub": "",
+       "key": "m.layer_animations",
+       "def": true
+      }
+     ]
+    },
+    {
+     "title": "Style",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Window opens with",
+       "sub": "",
+       "key": "m.animation_type_open",
+       "opts": [
+        {
+         "v": "slide",
+         "l": "Slide"
+        },
+        {
+         "v": "zoom",
+         "l": "Zoom"
+        }
+       ],
+       "def": "slide"
+      },
+      {
+       "type": "seg",
+       "title": "Window closes with",
+       "sub": "",
+       "key": "m.animation_type_close",
+       "opts": [
+        {
+         "v": "slide",
+         "l": "Slide"
+        },
+        {
+         "v": "zoom",
+         "l": "Zoom"
+        }
+       ],
+       "def": "slide"
+      },
+      {
+       "type": "switch",
+       "title": "Fade in",
+       "sub": "",
+       "key": "m.animation_fade_in",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Fade out",
+       "sub": "",
+       "key": "m.animation_fade_out",
+       "def": true
+      },
+      {
+       "type": "seg",
+       "title": "Tags slide",
+       "sub": "",
+       "key": "m.tag_animation_direction",
+       "opts": [
+        {
+         "v": 1,
+         "l": "Sideways"
+        },
+        {
+         "v": 0,
+         "l": "Up and down"
+        }
+       ],
+       "def": 1,
+       "numeric": true
+      },
+      {
+       "type": "num",
+       "title": "Zoom: start size",
+       "sub": "",
+       "key": "m.zoom_initial_ratio",
+       "min": 0.1,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.4
+      },
+      {
+       "type": "num",
+       "title": "Zoom: end size",
+       "sub": "",
+       "key": "m.zoom_end_ratio",
+       "min": 0.1,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.8
+      },
+      {
+       "type": "num",
+       "title": "Fade in starts at",
+       "sub": "",
+       "key": "m.fadein_begin_opacity",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.2
+      },
+      {
+       "type": "num",
+       "title": "Fade out starts at",
+       "sub": "",
+       "key": "m.fadeout_begin_opacity",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.8
+      }
+     ]
+    },
+    {
+     "title": "Speed",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Moving and resizing",
+       "sub": "",
+       "key": "m.animation_duration_move",
+       "min": 0,
+       "max": 1500,
+       "step": 20,
+       "unit": " ms",
+       "def": 320
+      },
+      {
+       "type": "num",
+       "title": "Opening",
+       "sub": "",
+       "key": "m.animation_duration_open",
+       "min": 0,
+       "max": 1500,
+       "step": 20,
+       "unit": " ms",
+       "def": 340
+      },
+      {
+       "type": "num",
+       "title": "Closing",
+       "sub": "",
+       "key": "m.animation_duration_close",
+       "min": 0,
+       "max": 1500,
+       "step": 20,
+       "unit": " ms",
+       "def": 260
+      },
+      {
+       "type": "num",
+       "title": "Changing tag",
+       "sub": "",
+       "key": "m.animation_duration_tag",
+       "min": 0,
+       "max": 1500,
+       "step": 20,
+       "unit": " ms",
+       "def": 300
+      },
+      {
+       "type": "num",
+       "title": "Focus change",
+       "sub": "",
+       "key": "m.animation_duration_focus",
+       "min": 0,
+       "max": 1500,
+       "step": 20,
+       "unit": " ms",
+       "def": 160
+      }
+     ]
+    },
+    {
+     "title": "Curves",
+     "desc": "Four numbers x1,y1,x2,y2 of a cubic bézier (like CSS cubic-bezier). Try cubicbezier.com to design one.",
+     "items": [
+      {
+       "type": "text",
+       "title": "Opening",
+       "sub": "",
+       "key": "m.animation_curve_open",
+       "def": "0.22,1.0,0.36,1"
+      },
+      {
+       "type": "text",
+       "title": "Moving",
+       "sub": "",
+       "key": "m.animation_curve_move",
+       "def": "0.22,1.0,0.36,1"
+      },
+      {
+       "type": "text",
+       "title": "Tag change",
+       "sub": "",
+       "key": "m.animation_curve_tag",
+       "def": "0.25,1.0,0.3,1"
+      },
+      {
+       "type": "text",
+       "title": "Closing",
+       "sub": "",
+       "key": "m.animation_curve_close",
+       "def": "0.32,0.72,0,1"
+      },
+      {
+       "type": "text",
+       "title": "Focus",
+       "sub": "",
+       "key": "m.animation_curve_focus",
+       "def": "0.25,0.8,0.25,1"
+      },
+      {
+       "type": "text",
+       "title": "Fade out",
+       "sub": "",
+       "key": "m.animation_curve_opafadeout",
+       "def": "0.25,0.8,0.25,1"
+      },
+      {
+       "type": "text",
+       "title": "Fade in",
+       "sub": "",
+       "key": "m.animation_curve_opafadein",
+       "def": "0.22,1.0,0.36,1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "layouts",
+   "title": "Layouts",
+   "group": "MangoWC",
+   "wm": "mango",
+   "groups": [
+    {
+     "title": "This tag",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Change the layout to",
+       "sub": "Every tag keeps its own layout",
+       "btns": [
+        {
+         "id": "a.layout.dwindle",
+         "l": "Dwindle"
+        },
+        {
+         "id": "a.layout.tile",
+         "l": "Tile"
+        },
+        {
+         "id": "a.layout.scroller",
+         "l": "Scroller"
+        },
+        {
+         "id": "a.layout.monocle",
+         "l": "Monocle"
+        },
+        {
+         "id": "a.layout.grid",
+         "l": "Grid"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Tags",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Tags wrap around",
+       "sub": "Going past the last tag arrives at the first one",
+       "key": "m.tag_carousel",
+       "def": true
+      }
+     ]
+    },
+    {
+     "title": "Master and stack",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "New windows become master",
+       "sub": "",
+       "key": "m.new_is_master",
+       "def": true
+      },
+      {
+       "type": "num",
+       "title": "Master area size",
+       "sub": "",
+       "key": "m.default_mfact",
+       "min": 0.2,
+       "max": 0.8,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 0.5
+      },
+      {
+       "type": "num",
+       "title": "Windows in the master area",
+       "sub": "",
+       "key": "m.default_nmaster",
+       "min": 1,
+       "max": 5,
+       "step": 1,
+       "def": 1
+      }
+     ]
+    },
+    {
+     "title": "Scroller",
+     "desc": "",
+     "items": [
+      {
+       "type": "num",
+       "title": "Default window width",
+       "sub": "",
+       "key": "m.scroller_default_proportion",
+       "min": 0.2,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.8
+      },
+      {
+       "type": "num",
+       "title": "Width of a single window",
+       "sub": "",
+       "key": "m.scroller_default_proportion_single",
+       "min": 0.2,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 1
+      },
+      {
+       "type": "num",
+       "title": "Space kept at the edges",
+       "sub": "",
+       "key": "m.scroller_structs",
+       "min": 0,
+       "max": 200,
+       "step": 5,
+       "unit": " px",
+       "def": 20
+      },
+      {
+       "type": "switch",
+       "title": "Keep the focused window centred",
+       "sub": "",
+       "key": "m.scroller_focus_center",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Prefer centring",
+       "sub": "",
+       "key": "m.scroller_prefer_center",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Pointer at the edge scrolls",
+       "sub": "",
+       "key": "m.edge_scroller_pointer_focus",
+       "def": true
+      }
+     ]
+    },
+    {
+     "title": "Dwindle",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Smart split",
+       "sub": "",
+       "key": "m.dwindle_smart_split",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Simple split when dropping a window",
+       "sub": "",
+       "key": "m.dwindle_drop_simple_split",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Manual split",
+       "sub": "",
+       "key": "m.dwindle_manual_split",
+       "def": false
+      },
+      {
+       "type": "switch",
+       "title": "Keep the split direction",
+       "sub": "",
+       "key": "m.dwindle_preserve_split",
+       "def": false
+      }
+     ]
+    },
+    {
+     "title": "Overview",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Hot corner",
+       "sub": "Move the pointer into the corner to open the overview",
+       "key": "m.enable_hotarea",
+       "def": false
+      },
+      {
+       "type": "num",
+       "title": "Hot corner size",
+       "sub": "",
+       "key": "m.hotarea_size",
+       "min": 2,
+       "max": 60,
+       "step": 1,
+       "unit": " px",
+       "def": 10,
+       "if": [
+        [
+         "m.enable_hotarea",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Gap between windows",
+       "sub": "",
+       "key": "m.overviewgappi",
+       "min": 0,
+       "max": 60,
+       "step": 1,
+       "unit": " px",
+       "def": 5
+      },
+      {
+       "type": "num",
+       "title": "Gap to the edge",
+       "sub": "",
+       "key": "m.overviewgappo",
+       "min": 0,
+       "max": 120,
+       "step": 5,
+       "unit": " px",
+       "def": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dwmlayouts",
+   "title": "Layouts",
+   "group": "dwm",
+   "wm": "dwm",
+   "groups": [
+    {
+     "title": "This tag",
+     "desc": "",
+     "items": [
+      {
+       "type": "choice",
+       "title": "Layout",
+       "sub": "Every tag keeps its own layout",
+       "key": "x.dwmLayout",
+       "optsFrom": "dwmLayouts"
+      }
+     ]
+    },
+    {
+     "title": "Layouts",
+     "desc": "Click one to use it on the current tag.",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Cycle",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.dwmPrev",
+         "l": "Previous"
+        },
+        {
+         "id": "a.dwmNext",
+         "l": "Next"
+        }
+       ],
+       "wm": "dwm"
+      }
+     ]
+    },
+    {
+     "title": "Master and stack",
+     "desc": "Changes the current tag only, until you change it again (dwm keeps these in memory).",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Master area size",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.dwmMfactDown",
+         "l": "−"
+        },
+        {
+         "id": "a.dwmMfactUp",
+         "l": "+"
+        }
+       ],
+       "wm": "dwm"
+      },
+      {
+       "type": "actions",
+       "title": "Windows in the master area",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.dwmNmasterDown",
+         "l": "−"
+        },
+        {
+         "id": "a.dwmNmasterUp",
+         "l": "+"
+        }
+       ],
+       "wm": "dwm"
+      },
+      {
+       "type": "actions",
+       "title": "Focused window",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.dwmZoom",
+         "l": "Promote to master"
+        },
+        {
+         "id": "a.dwmFloat",
+         "l": "Float / tile it"
+        }
+       ],
+       "wm": "dwm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "picom",
+   "title": "Compositor",
+   "group": "picom",
+   "wm": "dwm",
+   "groups": [
+    {
+     "title": "Compositor",
+     "desc": "picom draws the blur, shadows and animations under dwm.",
+     "items": [
+      {
+       "type": "actions",
+       "title": "picom",
+       "sub": "A change is saved at once and picom reloads it by itself.",
+       "btns": [
+        {
+         "id": "a.picomStart",
+         "l": "Start",
+         "if": [
+          "!x.picomRunning"
+         ]
+        },
+        {
+         "id": "a.picomReload",
+         "l": "Reload",
+         "if": [
+          "x.picomRunning"
+         ]
+        },
+        {
+         "id": "a.picomRestart",
+         "l": "Restart",
+         "if": [
+          "x.picomRunning"
+         ]
+        },
+        {
+         "id": "a.picomStop",
+         "l": "Stop",
+         "danger": true,
+         "if": [
+          "x.picomRunning"
+         ]
+        }
+       ],
+       "wm": "dwm"
+      }
+     ]
+    },
+    {
+     "title": "Rendering",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Backend",
+       "sub": "glx is the fast one; xrender if glx gives trouble",
+       "key": "p.backend",
+       "opts": [
+        {
+         "v": "glx",
+         "l": "glx"
+        },
+        {
+         "v": "xrender",
+         "l": "xrender"
+        }
+       ],
+       "def": "glx"
+      },
+      {
+       "type": "switch",
+       "title": "Vsync",
+       "sub": "No tearing",
+       "key": "p.vsync",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Use damage",
+       "sub": "Redraw only what changed (saves power)",
+       "key": "p.use-damage",
+       "def": true
+      },
+      {
+       "type": "switch",
+       "title": "Skip the compositor for fullscreen windows",
+       "sub": "Faster games and video, but the blur may flicker when one starts",
+       "key": "p.unredir-if-possible",
+       "def": false
+      },
+      {
+       "type": "num",
+       "title": "Rounded corners",
+       "sub": "0 = square (looks best with dwm's border)",
+       "key": "p.corner-radius",
+       "int": true,
+       "min": 0,
+       "max": 24,
+       "step": 1,
+       "unit": " px",
+       "def": 0
+      }
+     ]
+    },
+    {
+     "title": "Blur",
+     "desc": "",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Method",
+       "sub": "",
+       "key": "pg.blur.method",
+       "opts": [
+        {
+         "v": "dual_kawase",
+         "l": "Dual kawase"
+        },
+        {
+         "v": "gaussian",
+         "l": "Gaussian"
+        },
+        {
+         "v": "box",
+         "l": "Box"
+        },
+        {
+         "v": "none",
+         "l": "Off"
+        }
+       ],
+       "def": "none"
+      },
+      {
+       "type": "num",
+       "title": "Strength",
+       "sub": "Higher costs more GPU",
+       "key": "pg.blur.strength",
+       "int": true,
+       "min": 1,
+       "max": 10,
+       "step": 1,
+       "slider": true,
+       "def": 5,
+       "if": [
+        [
+         "pg.blur.method",
+         "!=",
+         "none",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Shadows",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Shadows",
+       "sub": "",
+       "key": "p.shadow",
+       "def": false
+      },
+      {
+       "type": "num",
+       "title": "Size",
+       "sub": "",
+       "key": "p.shadow-radius",
+       "int": true,
+       "min": 0,
+       "max": 40,
+       "step": 1,
+       "unit": " px",
+       "slider": true,
+       "def": 12,
+       "if": [
+        [
+         "p.shadow",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Strength",
+       "sub": "",
+       "key": "p.shadow-opacity",
+       "min": 0,
+       "max": 1,
+       "step": 0.05,
+       "dec": 2,
+       "slider": true,
+       "def": 0.5,
+       "if": [
+        [
+         "p.shadow",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Offset left / right",
+       "sub": "",
+       "key": "p.shadow-offset-x",
+       "int": true,
+       "min": -40,
+       "max": 40,
+       "step": 1,
+       "unit": " px",
+       "def": -7,
+       "if": [
+        [
+         "p.shadow",
+         "def",
+         false
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Offset up / down",
+       "sub": "",
+       "key": "p.shadow-offset-y",
+       "int": true,
+       "min": -40,
+       "max": 40,
+       "step": 1,
+       "unit": " px",
+       "def": -7,
+       "if": [
+        [
+         "p.shadow",
+         "def",
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Dimming",
+     "desc": "Windows that are not focused can be drawn a little transparent. These two values live in the first rules of your picom file that match “focused” and “not focused”; they are created if missing.",
+     "items": [
+      {
+       "type": "num",
+       "title": "Focused window",
+       "sub": "Opacity (1 = solid)",
+       "key": "x.dimActive",
+       "min": 0.3,
+       "max": 1,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 1
+      },
+      {
+       "type": "num",
+       "title": "Other windows",
+       "sub": "",
+       "key": "x.dimInactive",
+       "min": 0.3,
+       "max": 1,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 1
+      }
+     ]
+    },
+    {
+     "title": "Fading",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Fade on focus change",
+       "sub": "",
+       "key": "p.fading",
+       "def": true
+      },
+      {
+       "type": "num",
+       "title": "Fade in speed",
+       "sub": "Bigger = quicker",
+       "key": "p.fade-in-step",
+       "min": 0.01,
+       "max": 0.2,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 0.03,
+       "if": [
+        [
+         "p.fading",
+         "def",
+         true
+        ]
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Fade out speed",
+       "sub": "",
+       "key": "p.fade-out-step",
+       "min": 0.01,
+       "max": 0.2,
+       "step": 0.01,
+       "dec": 2,
+       "slider": true,
+       "def": 0.03,
+       "if": [
+        [
+         "p.fading",
+         "def",
+         true
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "picomanim",
+   "title": "Animations",
+   "group": "picom",
+   "wm": "dwm",
+   "groups": [
+    {
+     "title": "Open and close",
+     "desc": "How windows appear and disappear.",
+     "items": [
+      {
+       "type": "seg",
+       "title": "Style",
+       "sub": "",
+       "key": "x.animStyle",
+       "opts": [
+        {
+         "v": "slide",
+         "l": "Slide"
+        },
+        {
+         "v": "fade",
+         "l": "Fade"
+        },
+        {
+         "v": "zoom",
+         "l": "Zoom"
+        },
+        {
+         "v": "none",
+         "l": "None"
+        }
+       ]
+      },
+      {
+       "type": "num",
+       "title": "Duration",
+       "sub": "",
+       "key": "x.animSecs",
+       "min": 0.1,
+       "max": 0.8,
+       "step": 0.02,
+       "dec": 2,
+       "unit": " s",
+       "slider": true,
+       "if": [
+        [
+         "x.animStyle",
+         "!=",
+         "none"
+        ]
+       ]
+      },
+      {
+       "type": "switch",
+       "title": "Slide when changing tag",
+       "sub": "dwm does not map or unmap windows on a tag change: it moves them off screen and back, which picom sees as a position change",
+       "key": "x.animGeo",
+       "if": [
+        [
+         "x.animStyle",
+         "!=",
+         "none"
+        ]
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Apply",
+       "sub": "Replaces the animations list of the picom file",
+       "btns": [
+        {
+         "id": "a.animApply",
+         "l": "Apply"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "title": "System",
+   "group": "About",
+   "wm": "",
+   "groups": [
+    {
+     "title": "Package updates",
+     "desc": "",
+     "items": [
+      {
+       "type": "switch",
+       "title": "Check for updates",
+       "sub": "The bar shows a badge while updates are waiting",
+       "key": "s.updatesOn"
+      },
+      {
+       "type": "seg",
+       "title": "Check every",
+       "sub": "",
+       "key": "s.updatesHours",
+       "opts": [
+        {
+         "v": 1,
+         "l": "1 h"
+        },
+        {
+         "v": 3,
+         "l": "3 h"
+        },
+        {
+         "v": 6,
+         "l": "6 h"
+        },
+        {
+         "v": 12,
+         "l": "12 h"
+        },
+        {
+         "v": 24,
+         "l": "24 h"
+        }
+       ],
+       "if": [
+        "s.updatesOn"
+       ]
+      },
+      {
+       "type": "actions",
+       "title": "Now",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.updatesCheck",
+         "l": "Check"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "MangoWC configuration",
+     "desc": "Options changed in this window are saved in marwatu.conf and loaded after everything else in config.conf. Your own file is never rewritten, apart from the one source= line that “Link” adds.",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Apply",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.mangoReload",
+         "l": "Reload mango"
+        }
+       ],
+       "wm": "mango"
+      }
+     ],
+     "wm": "mango"
+    },
+    {
+     "title": "dwm and picom",
+     "desc": "dwm's shortcuts, rules and layouts are compiled in (config.h): shown here, changed by editing config.h and rebuilding. picom is edited in place.",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Apply",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.picomReload",
+         "l": "Reload picom"
+        }
+       ],
+       "wm": "dwm"
+      }
+     ],
+     "wm": "dwm"
+    },
+    {
+     "title": "Files",
+     "desc": "",
+     "items": [
+      {
+       "type": "actions",
+       "title": "Reload the shell",
+       "sub": "",
+       "btns": [
+        {
+         "id": "a.reloadShell",
+         "l": "Reload"
+        },
+        {
+         "id": "a.restartShell",
+         "l": "Full restart"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "keys": {
+  "s.theme": {
+   "t": "choice",
+   "live": "themes"
+  },
+  "s.themeAuto": {
+   "t": "switch"
+  },
+  "s.themeDay": {
+   "t": "choice",
+   "live": "themes"
+  },
+  "s.themeNight": {
+   "t": "choice",
+   "live": "themes"
+  },
+  "s.mangoFollowTheme": {
+   "t": "switch"
+  },
+  "m.@root": {
+   "t": "color",
+   "def": "#282a36"
+  },
+  "m.@border": {
+   "t": "color",
+   "def": "#44475a"
+  },
+  "m.@focus": {
+   "t": "color",
+   "def": "#8a63d2"
+  },
+  "m.@scratchpad": {
+   "t": "color",
+   "def": "#bd93f9"
+  },
+  "m.@urgent": {
+   "t": "color",
+   "def": "#c73b4b"
+  },
+  "s.footFollowTheme": {
+   "t": "switch"
+  },
+  "s.footLive": {
+   "t": "switch"
+  },
+  "s.stFollowTheme": {
+   "t": "switch"
+  },
+  "s.microFollowTheme": {
+   "t": "switch"
+  },
+  "s.fontFamily": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.fontSize": {
+   "t": "num",
+   "min": 10,
+   "max": 20,
+   "int": true
+  },
+  "s.radius": {
+   "t": "num",
+   "min": 0,
+   "max": 16,
+   "int": true
+  },
+  "s.barHeight": {
+   "t": "num",
+   "min": 28,
+   "max": 52,
+   "int": true
+  },
+  "m.cursor_theme": {
+   "t": "text",
+   "def": "default",
+   "maxlen": 300
+  },
+  "m.cursor_size": {
+   "t": "num",
+   "min": 16,
+   "max": 64,
+   "def": 24,
+   "int": true
+  },
+  "s.wallpaperDir": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.wallpaperTransition": {
+   "t": "choice",
+   "opts": [
+    "fade",
+    "simple",
+    "wipe",
+    "grow",
+    "center",
+    "outer",
+    "any",
+    "random",
+    "none"
+   ]
+  },
+  "s.wallpaperDuration": {
+   "t": "num",
+   "min": 0.2,
+   "max": 5
+  },
+  "x.barVisible": {
+   "t": "switch"
+  },
+  "s.barTranslucent": {
+   "t": "switch"
+  },
+  "s.barOpacity": {
+   "t": "num",
+   "min": 20,
+   "max": 100,
+   "int": true
+  },
+  "s.cardMode": {
+   "t": "seg",
+   "opts": [
+    "follow",
+    "solid",
+    "custom"
+   ]
+  },
+  "s.cardOpacity": {
+   "t": "num",
+   "min": 20,
+   "max": 100,
+   "int": true
+  },
+  "s.tagDisplay": {
+   "t": "seg",
+   "opts": [
+    "auto",
+    "icon",
+    "name",
+    "both"
+   ]
+  },
+  "s.tagIcons.0": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.0": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.1": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.1": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.2": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.2": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.3": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.3": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.4": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.4": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.5": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.5": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.6": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.6": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.7": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.7": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.8": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.8": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.9": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.9": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.10": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.10": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "s.tagIcons.11": {
+   "t": "text",
+   "maxlen": 12
+  },
+  "s.tagNames.11": {
+   "t": "text",
+   "maxlen": 16
+  },
+  "x.mod.privacy": {
+   "t": "switch"
+  },
+  "x.mod.updates": {
+   "t": "switch"
+  },
+  "x.mod.media": {
+   "t": "switch"
+  },
+  "x.mod.extras": {
+   "t": "switch"
+  },
+  "x.mod.caffeine": {
+   "t": "switch"
+  },
+  "x.mod.shot": {
+   "t": "switch"
+  },
+  "x.mod.clip": {
+   "t": "switch"
+  },
+  "x.mod.notifs": {
+   "t": "switch"
+  },
+  "x.mod.nightlight": {
+   "t": "switch"
+  },
+  "x.mod.kdc": {
+   "t": "switch"
+  },
+  "x.mod.localsend": {
+   "t": "switch"
+  },
+  "x.mod.sysmon": {
+   "t": "switch"
+  },
+  "x.mod.netspeed": {
+   "t": "switch"
+  },
+  "x.mod.vpn": {
+   "t": "switch"
+  },
+  "x.mod.brightness": {
+   "t": "switch"
+  },
+  "x.mod.volume": {
+   "t": "switch"
+  },
+  "x.mod.bluetooth": {
+   "t": "switch"
+  },
+  "x.mod.keyboard": {
+   "t": "switch"
+  },
+  "x.mod.weather": {
+   "t": "switch"
+  },
+  "x.mod.clock": {
+   "t": "switch"
+  },
+  "x.mod.battery": {
+   "t": "switch"
+  },
+  "x.mod.network": {
+   "t": "switch"
+  },
+  "x.mod.tray": {
+   "t": "switch"
+  },
+  "x.mod.quick": {
+   "t": "switch"
+  },
+  "x.mod.qr": {
+   "t": "switch"
+  },
+  "x.mod.lock": {
+   "t": "switch"
+  },
+  "x.mod.power": {
+   "t": "switch"
+  },
+  "s.weatherCity": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.weatherUnits": {
+   "t": "seg",
+   "opts": [
+    "m",
+    "u"
+   ]
+  },
+  "s.weatherMinutes": {
+   "t": "seg",
+   "opts": [
+    15,
+    30,
+    60,
+    180
+   ]
+  },
+  "s.netspeedBits": {
+   "t": "switch"
+  },
+  "s.musicBar": {
+   "t": "switch"
+  },
+  "s.musicBars": {
+   "t": "seg",
+   "opts": [
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  "s.musicSpeed": {
+   "t": "num",
+   "min": 0.5,
+   "max": 2
+  },
+  "s.musicColor": {
+   "t": "seg",
+   "opts": [
+    "accent",
+    "light",
+    "yellow",
+    "rainbow"
+   ]
+  },
+  "s.reloadToast": {
+   "t": "switch"
+  },
+  "s.dockEnabled": {
+   "t": "switch"
+  },
+  "s.dockMonitors": {
+   "t": "seg",
+   "opts": [
+    "all",
+    "primary",
+    "focused"
+   ]
+  },
+  "s.dockPosition": {
+   "t": "seg",
+   "opts": [
+    "bottom",
+    "left",
+    "right"
+   ]
+  },
+  "s.dockAlign": {
+   "t": "seg",
+   "opts": [
+    "start",
+    "center",
+    "end"
+   ]
+  },
+  "s.dockHide": {
+   "t": "seg",
+   "opts": [
+    "never",
+    "auto",
+    "dodge"
+   ]
+  },
+  "s.dockReserve": {
+   "t": "switch"
+  },
+  "s.dockShowDelay": {
+   "t": "num",
+   "min": 0,
+   "max": 2000,
+   "int": true
+  },
+  "s.dockHideDelay": {
+   "t": "num",
+   "min": 0,
+   "max": 3000,
+   "int": true
+  },
+  "s.dockIconSize": {
+   "t": "num",
+   "min": 24,
+   "max": 96,
+   "int": true
+  },
+  "s.dockZoom": {
+   "t": "switch"
+  },
+  "s.dockZoomPct": {
+   "t": "num",
+   "min": 110,
+   "max": 220,
+   "int": true
+  },
+  "s.dockSpacing": {
+   "t": "num",
+   "min": 0,
+   "max": 24,
+   "int": true
+  },
+  "s.dockMargin": {
+   "t": "num",
+   "min": 0,
+   "max": 48,
+   "int": true
+  },
+  "s.dockOpacity": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "s.dockLauncher": {
+   "t": "switch"
+  },
+  "s.dockShowRunning": {
+   "t": "switch"
+  },
+  "s.dockIndicators": {
+   "t": "switch"
+  },
+  "s.dockLabels": {
+   "t": "switch"
+  },
+  "s.dockBounce": {
+   "t": "switch"
+  },
+  "x.applet.trash": {
+   "t": "switch"
+  },
+  "x.applet.clock": {
+   "t": "switch"
+  },
+  "s.dockClockStyle": {
+   "t": "seg",
+   "opts": [
+    "analog",
+    "digital"
+   ]
+  },
+  "s.switcherEnabled": {
+   "t": "switch"
+  },
+  "s.switcherStyle": {
+   "t": "seg",
+   "opts": [
+    "icons",
+    "thumbs"
+   ]
+  },
+  "s.switcherThumbW": {
+   "t": "num",
+   "min": 120,
+   "max": 360,
+   "int": true
+  },
+  "s.switcherDelay": {
+   "t": "num",
+   "min": 0,
+   "max": 1000,
+   "int": true
+  },
+  "s.switcherCycle": {
+   "t": "seg",
+   "opts": [
+    "windows",
+    "apps"
+   ]
+  },
+  "s.switcherGroup": {
+   "t": "switch"
+  },
+  "s.notifGroup": {
+   "t": "switch"
+  },
+  "s.notifHistory": {
+   "t": "num",
+   "min": 20,
+   "max": 500,
+   "int": true
+  },
+  "x.wifi": {
+   "t": "switch"
+  },
+  "x.bt": {
+   "t": "switch"
+  },
+  "x.btVisible": {
+   "t": "switch"
+  },
+  "s.kdcEnabled": {
+   "t": "switch"
+  },
+  "s.localsendEnabled": {
+   "t": "switch"
+  },
+  "s.localsendAccept": {
+   "t": "seg",
+   "opts": [
+    "ask",
+    "auto"
+   ]
+  },
+  "s.localsendPin": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.localsendDir": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.localsendAlias": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.localsendHttps": {
+   "t": "switch"
+  },
+  "s.localsendPort": {
+   "t": "num",
+   "min": 1024,
+   "max": 65535,
+   "int": true
+  },
+  "x.bri": {
+   "t": "num",
+   "min": 2,
+   "max": 100,
+   "int": true
+  },
+  "s.briSmooth": {
+   "t": "switch"
+  },
+  "s.briStep": {
+   "t": "seg",
+   "opts": [
+    2,
+    5,
+    10
+   ]
+  },
+  "x.nlMode": {
+   "t": "seg",
+   "opts": [
+    "auto",
+    "on",
+    "off"
+   ]
+  },
+  "x.nlTemp": {
+   "t": "num",
+   "min": 2000,
+   "max": 5500,
+   "int": true
+  },
+  "x.nlLoc": {
+   "t": "switch"
+  },
+  "s.nlLat": {
+   "t": "text",
+   "re": "^-?\\d{1,2}(\\.\\d+)?$",
+   "maxlen": 300
+  },
+  "s.nlLon": {
+   "t": "text",
+   "re": "^-?\\d{1,3}(\\.\\d+)?$",
+   "maxlen": 300
+  },
+  "s.nlNight": {
+   "t": "text",
+   "re": "^([01]?\\d|2[0-3]):[0-5]\\d$",
+   "maxlen": 300
+  },
+  "s.nlDay": {
+   "t": "text",
+   "re": "^([01]?\\d|2[0-3]):[0-5]\\d$",
+   "maxlen": 300
+  },
+  "s.nlFade": {
+   "t": "num",
+   "min": 0,
+   "max": 120,
+   "mul": 60,
+   "int": true
+  },
+  "x.vol": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "x.muted": {
+   "t": "switch"
+  },
+  "x.sink": {
+   "t": "choice",
+   "live": "sinks"
+  },
+  "x.mic": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "x.micMuted": {
+   "t": "switch"
+  },
+  "x.source": {
+   "t": "choice",
+   "live": "sources"
+  },
+  "s.volumeStep": {
+   "t": "seg",
+   "opts": [
+    1,
+    2,
+    5,
+    10
+   ]
+  },
+  "m.xkb_rules_layout": {
+   "t": "text",
+   "def": "us",
+   "maxlen": 300
+  },
+  "x.xkbSwitch": {
+   "t": "choice",
+   "opts": [
+    "",
+    "grp:caps_toggle",
+    "grp:alt_shift_toggle",
+    "grp:ctrl_shift_toggle",
+    "grp:win_space_toggle",
+    "grp:alt_space_toggle"
+   ]
+  },
+  "m.repeat_rate": {
+   "t": "num",
+   "min": 1,
+   "max": 100,
+   "def": 25,
+   "int": true
+  },
+  "m.repeat_delay": {
+   "t": "num",
+   "min": 100,
+   "max": 1000,
+   "def": 600,
+   "int": true
+  },
+  "m.numlockon": {
+   "t": "switch",
+   "def": false
+  },
+  "m.tap_to_click": {
+   "t": "switch",
+   "def": true
+  },
+  "m.tap_and_drag": {
+   "t": "switch",
+   "def": true
+  },
+  "m.drag_lock": {
+   "t": "switch",
+   "def": true
+  },
+  "m.trackpad_natural_scrolling": {
+   "t": "switch",
+   "def": false
+  },
+  "m.disable_while_typing": {
+   "t": "switch",
+   "def": true
+  },
+  "m.left_handed": {
+   "t": "switch",
+   "def": false
+  },
+  "m.middle_button_emulation": {
+   "t": "switch",
+   "def": false
+  },
+  "m.disable_trackpad": {
+   "t": "switch",
+   "def": false
+  },
+  "m.mouse_natural_scrolling": {
+   "t": "switch",
+   "def": false
+  },
+  "x.profile": {
+   "t": "seg",
+   "live": "profiles"
+  },
+  "s.powerAuto": {
+   "t": "switch"
+  },
+  "s.powerPlugged": {
+   "t": "seg",
+   "opts": [
+    "balanced",
+    "performance"
+   ]
+  },
+  "s.powerBattery": {
+   "t": "seg",
+   "opts": [
+    "balanced",
+    "power-saver"
+   ]
+  },
+  "s.powerLow": {
+   "t": "seg",
+   "opts": [
+    0,
+    10,
+    20,
+    30
+   ]
+  },
+  "s.batteryWarn": {
+   "t": "num",
+   "min": 0,
+   "max": 50,
+   "int": true
+  },
+  "s.batteryCritical": {
+   "t": "num",
+   "min": 0,
+   "max": 30,
+   "int": true
+  },
+  "s.batterySuspend": {
+   "t": "num",
+   "min": 0,
+   "max": 15,
+   "int": true
+  },
+  "s.chargeNotify": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "s.lockBuiltin": {
+   "t": "switch"
+  },
+  "s.lockIdleMin": {
+   "t": "seg",
+   "opts": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    15,
+    30
+   ]
+  },
+  "s.lockOnLogind": {
+   "t": "switch"
+  },
+  "s.lockWallpaper": {
+   "t": "switch"
+  },
+  "s.lockImage": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.lockBlur": {
+   "t": "switch"
+  },
+  "s.lockBlurAmount": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "s.lockDim": {
+   "t": "num",
+   "min": 0,
+   "max": 100,
+   "int": true
+  },
+  "s.lockTint": {
+   "t": "color",
+   "empty": true
+  },
+  "s.lockShowClock": {
+   "t": "switch"
+  },
+  "s.lockClockSize": {
+   "t": "num",
+   "min": 40,
+   "max": 200,
+   "int": true
+  },
+  "s.lockClockBold": {
+   "t": "switch"
+  },
+  "s.lockClockSeconds": {
+   "t": "switch"
+  },
+  "s.lockClockColor": {
+   "t": "color",
+   "empty": true
+  },
+  "s.lockShowDate": {
+   "t": "switch"
+  },
+  "s.lockDateFormat": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.lockTextColor": {
+   "t": "color",
+   "empty": true
+  },
+  "s.lockShowAvatar": {
+   "t": "switch"
+  },
+  "s.lockAvatarSize": {
+   "t": "num",
+   "min": 48,
+   "max": 180,
+   "int": true
+  },
+  "s.lockShowUser": {
+   "t": "switch"
+  },
+  "s.lockHint": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.lockShowBottom": {
+   "t": "switch"
+  },
+  "s.lockShowBattery": {
+   "t": "switch"
+  },
+  "s.lockShowMedia": {
+   "t": "switch"
+  },
+  "s.lockNotifs": {
+   "t": "switch"
+  },
+  "s.lockNotifNames": {
+   "t": "switch"
+  },
+  "x.caffeine": {
+   "t": "switch"
+  },
+  "s.lockBeforeSuspend": {
+   "t": "switch"
+  },
+  "s.clock24": {
+   "t": "switch"
+  },
+  "s.clockSeconds": {
+   "t": "switch"
+  },
+  "s.dateFormat": {
+   "t": "choice",
+   "opts": [
+    "ddd d MMM",
+    "ddd dd/MM",
+    "d MMMM",
+    "dd/MM/yyyy",
+    "yyyy-MM-dd",
+    "MMM d"
+   ]
+  },
+  "s.weekStart": {
+   "t": "seg",
+   "opts": [
+    "mon",
+    "sun"
+   ]
+  },
+  "x.ntp": {
+   "t": "switch"
+  },
+  "x.tz": {
+   "t": "choice",
+   "live": "zones"
+  },
+  "x.time": {
+   "t": "text",
+   "re": "^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2}(:\\d{2})?)?$",
+   "maxlen": 300
+  },
+  "x.clipRec": {
+   "t": "switch"
+  },
+  "s.clipImages": {
+   "t": "switch"
+  },
+  "s.clipPersist": {
+   "t": "switch"
+  },
+  "s.clipTtlHours": {
+   "t": "seg",
+   "opts": [
+    1,
+    6,
+    24,
+    72,
+    0
+   ]
+  },
+  "s.clipMaxItems": {
+   "t": "num",
+   "min": 10,
+   "max": 300,
+   "int": true
+  },
+  "s.cleanCoreStartup": {
+   "t": "switch"
+  },
+  "s.terminal": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.filesStart": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "s.filesHidden": {
+   "t": "switch"
+  },
+  "s.filesSort": {
+   "t": "seg",
+   "opts": [
+    "name",
+    "size",
+    "mtime",
+    "ext"
+   ]
+  },
+  "s.emojiCols": {
+   "t": "num",
+   "min": 5,
+   "max": 14,
+   "int": true
+  },
+  "s.emojiTones": {
+   "t": "switch"
+  },
+  "s.emojiSimple": {
+   "t": "switch"
+  },
+  "s.ytdlFolder": {
+   "t": "text",
+   "maxlen": 300
+  },
+  "m.gappih": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 12,
+   "int": true
+  },
+  "m.gappiv": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 12,
+   "int": true
+  },
+  "m.gappoh": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 12,
+   "int": true
+  },
+  "m.gappov": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 12,
+   "int": true
+  },
+  "m.borderpx": {
+   "t": "num",
+   "min": 0,
+   "max": 12,
+   "def": 4,
+   "int": true
+  },
+  "m.border_radius": {
+   "t": "num",
+   "min": 0,
+   "max": 30,
+   "def": 6,
+   "int": true
+  },
+  "m.smartgaps": {
+   "t": "switch",
+   "def": false
+  },
+  "m.no_border_when_single": {
+   "t": "switch",
+   "def": false
+  },
+  "m.no_radius_when_single": {
+   "t": "switch",
+   "def": false
+  },
+  "m.focused_opacity": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1,
+   "def": 1
+  },
+  "m.unfocused_opacity": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1,
+   "def": 1
+  },
+  "m.sloppyfocus": {
+   "t": "switch",
+   "def": true
+  },
+  "m.warpcursor": {
+   "t": "switch",
+   "def": false
+  },
+  "m.focus_on_activate": {
+   "t": "switch",
+   "def": true
+  },
+  "m.focus_cross_monitor": {
+   "t": "switch",
+   "def": false
+  },
+  "m.focus_cross_tag": {
+   "t": "switch",
+   "def": false
+  },
+  "m.enable_floating_snap": {
+   "t": "switch",
+   "def": false
+  },
+  "m.snap_distance": {
+   "t": "num",
+   "min": 5,
+   "max": 100,
+   "def": 30,
+   "int": true
+  },
+  "m.drag_tile_to_tile": {
+   "t": "switch",
+   "def": true
+  },
+  "m.idleinhibit_ignore_visible": {
+   "t": "switch",
+   "def": false
+  },
+  "m.blur": {
+   "t": "switch",
+   "def": false
+  },
+  "m.blur_layer": {
+   "t": "switch",
+   "def": false
+  },
+  "m.blur_optimized": {
+   "t": "switch",
+   "def": true
+  },
+  "m.blur_params_num_passes": {
+   "t": "num",
+   "min": 1,
+   "max": 6,
+   "def": 2,
+   "int": true
+  },
+  "m.blur_params_radius": {
+   "t": "num",
+   "min": 1,
+   "max": 20,
+   "def": 5,
+   "int": true
+  },
+  "m.blur_params_noise": {
+   "t": "num",
+   "min": 0,
+   "max": 0.2,
+   "def": 0.02
+  },
+  "m.blur_params_brightness": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1.5,
+   "def": 0.9
+  },
+  "m.blur_params_contrast": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1.5,
+   "def": 0.9
+  },
+  "m.blur_params_saturation": {
+   "t": "num",
+   "min": 0,
+   "max": 2,
+   "def": 1.2
+  },
+  "m.shadows": {
+   "t": "switch",
+   "def": false
+  },
+  "m.layer_shadows": {
+   "t": "switch",
+   "def": false
+  },
+  "m.shadow_only_floating": {
+   "t": "switch",
+   "def": true
+  },
+  "m.shadows_size": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 10,
+   "int": true
+  },
+  "m.shadows_blur": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 15,
+   "int": true
+  },
+  "m.shadows_position_x": {
+   "t": "num",
+   "min": -30,
+   "max": 30,
+   "def": 0,
+   "int": true
+  },
+  "m.shadows_position_y": {
+   "t": "num",
+   "min": -30,
+   "max": 30,
+   "def": 0,
+   "int": true
+  },
+  "m.shadowscolor": {
+   "t": "color",
+   "def": "0x000000ff"
+  },
+  "m.scratchpad_width_ratio": {
+   "t": "num",
+   "min": 0.3,
+   "max": 1,
+   "def": 0.8
+  },
+  "m.scratchpad_height_ratio": {
+   "t": "num",
+   "min": 0.3,
+   "max": 1,
+   "def": 0.9
+  },
+  "m.dropcolor": {
+   "t": "color",
+   "def": "0x8FBA7C55"
+  },
+  "m.splitcolor": {
+   "t": "color",
+   "def": "0xEB441EFF"
+  },
+  "m.maximizescreencolor": {
+   "t": "color",
+   "def": "0x89aa61ff"
+  },
+  "m.globalcolor": {
+   "t": "color",
+   "def": "0xb153a7ff"
+  },
+  "m.overlaycolor": {
+   "t": "color",
+   "def": "0x14a57cff"
+  },
+  "m.animations": {
+   "t": "switch",
+   "def": true
+  },
+  "m.layer_animations": {
+   "t": "switch",
+   "def": true
+  },
+  "m.animation_type_open": {
+   "t": "seg",
+   "def": "slide",
+   "opts": [
+    "slide",
+    "zoom"
+   ]
+  },
+  "m.animation_type_close": {
+   "t": "seg",
+   "def": "slide",
+   "opts": [
+    "slide",
+    "zoom"
+   ]
+  },
+  "m.animation_fade_in": {
+   "t": "switch",
+   "def": true
+  },
+  "m.animation_fade_out": {
+   "t": "switch",
+   "def": true
+  },
+  "m.tag_animation_direction": {
+   "t": "seg",
+   "def": 1,
+   "opts": [
+    1,
+    0
+   ],
+   "numeric": true
+  },
+  "m.zoom_initial_ratio": {
+   "t": "num",
+   "min": 0.1,
+   "max": 1,
+   "def": 0.4
+  },
+  "m.zoom_end_ratio": {
+   "t": "num",
+   "min": 0.1,
+   "max": 1,
+   "def": 0.8
+  },
+  "m.fadein_begin_opacity": {
+   "t": "num",
+   "min": 0,
+   "max": 1,
+   "def": 0.2
+  },
+  "m.fadeout_begin_opacity": {
+   "t": "num",
+   "min": 0,
+   "max": 1,
+   "def": 0.8
+  },
+  "m.animation_duration_move": {
+   "t": "num",
+   "min": 0,
+   "max": 1500,
+   "def": 320,
+   "int": true
+  },
+  "m.animation_duration_open": {
+   "t": "num",
+   "min": 0,
+   "max": 1500,
+   "def": 340,
+   "int": true
+  },
+  "m.animation_duration_close": {
+   "t": "num",
+   "min": 0,
+   "max": 1500,
+   "def": 260,
+   "int": true
+  },
+  "m.animation_duration_tag": {
+   "t": "num",
+   "min": 0,
+   "max": 1500,
+   "def": 300,
+   "int": true
+  },
+  "m.animation_duration_focus": {
+   "t": "num",
+   "min": 0,
+   "max": 1500,
+   "def": 160,
+   "int": true
+  },
+  "m.animation_curve_open": {
+   "t": "text",
+   "def": "0.22,1.0,0.36,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_move": {
+   "t": "text",
+   "def": "0.22,1.0,0.36,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_tag": {
+   "t": "text",
+   "def": "0.25,1.0,0.3,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_close": {
+   "t": "text",
+   "def": "0.32,0.72,0,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_focus": {
+   "t": "text",
+   "def": "0.25,0.8,0.25,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_opafadeout": {
+   "t": "text",
+   "def": "0.25,0.8,0.25,1",
+   "maxlen": 300
+  },
+  "m.animation_curve_opafadein": {
+   "t": "text",
+   "def": "0.22,1.0,0.36,1",
+   "maxlen": 300
+  },
+  "m.tag_carousel": {
+   "t": "switch",
+   "def": true
+  },
+  "m.new_is_master": {
+   "t": "switch",
+   "def": true
+  },
+  "m.default_mfact": {
+   "t": "num",
+   "min": 0.2,
+   "max": 0.8,
+   "def": 0.5
+  },
+  "m.default_nmaster": {
+   "t": "num",
+   "min": 1,
+   "max": 5,
+   "def": 1,
+   "int": true
+  },
+  "m.scroller_default_proportion": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1,
+   "def": 0.8
+  },
+  "m.scroller_default_proportion_single": {
+   "t": "num",
+   "min": 0.2,
+   "max": 1,
+   "def": 1
+  },
+  "m.scroller_structs": {
+   "t": "num",
+   "min": 0,
+   "max": 200,
+   "def": 20,
+   "int": true
+  },
+  "m.scroller_focus_center": {
+   "t": "switch",
+   "def": false
+  },
+  "m.scroller_prefer_center": {
+   "t": "switch",
+   "def": false
+  },
+  "m.edge_scroller_pointer_focus": {
+   "t": "switch",
+   "def": true
+  },
+  "m.dwindle_smart_split": {
+   "t": "switch",
+   "def": false
+  },
+  "m.dwindle_drop_simple_split": {
+   "t": "switch",
+   "def": true
+  },
+  "m.dwindle_manual_split": {
+   "t": "switch",
+   "def": false
+  },
+  "m.dwindle_preserve_split": {
+   "t": "switch",
+   "def": false
+  },
+  "m.enable_hotarea": {
+   "t": "switch",
+   "def": false
+  },
+  "m.hotarea_size": {
+   "t": "num",
+   "min": 2,
+   "max": 60,
+   "def": 10,
+   "int": true
+  },
+  "m.overviewgappi": {
+   "t": "num",
+   "min": 0,
+   "max": 60,
+   "def": 5,
+   "int": true
+  },
+  "m.overviewgappo": {
+   "t": "num",
+   "min": 0,
+   "max": 120,
+   "def": 30,
+   "int": true
+  },
+  "x.dwmLayout": {
+   "t": "choice",
+   "live": "dwmLayouts"
+  },
+  "p.backend": {
+   "t": "seg",
+   "def": "glx",
+   "opts": [
+    "glx",
+    "xrender"
+   ]
+  },
+  "p.vsync": {
+   "t": "switch",
+   "def": true
+  },
+  "p.use-damage": {
+   "t": "switch",
+   "def": true
+  },
+  "p.unredir-if-possible": {
+   "t": "switch",
+   "def": false
+  },
+  "p.corner-radius": {
+   "t": "num",
+   "min": 0,
+   "max": 24,
+   "int": true,
+   "def": 0
+  },
+  "pg.blur.method": {
+   "t": "seg",
+   "def": "none",
+   "opts": [
+    "dual_kawase",
+    "gaussian",
+    "box",
+    "none"
+   ]
+  },
+  "pg.blur.strength": {
+   "t": "num",
+   "min": 1,
+   "max": 10,
+   "int": true,
+   "def": 5
+  },
+  "p.shadow": {
+   "t": "switch",
+   "def": false
+  },
+  "p.shadow-radius": {
+   "t": "num",
+   "min": 0,
+   "max": 40,
+   "int": true,
+   "def": 12
+  },
+  "p.shadow-opacity": {
+   "t": "num",
+   "min": 0,
+   "max": 1,
+   "def": 0.5
+  },
+  "p.shadow-offset-x": {
+   "t": "num",
+   "min": -40,
+   "max": 40,
+   "int": true,
+   "def": -7
+  },
+  "p.shadow-offset-y": {
+   "t": "num",
+   "min": -40,
+   "max": 40,
+   "int": true,
+   "def": -7
+  },
+  "x.dimActive": {
+   "t": "num",
+   "min": 0.3,
+   "max": 1,
+   "def": 1
+  },
+  "x.dimInactive": {
+   "t": "num",
+   "min": 0.3,
+   "max": 1,
+   "def": 1
+  },
+  "p.fading": {
+   "t": "switch",
+   "def": true
+  },
+  "p.fade-in-step": {
+   "t": "num",
+   "min": 0.01,
+   "max": 0.2,
+   "def": 0.03
+  },
+  "p.fade-out-step": {
+   "t": "num",
+   "min": 0.01,
+   "max": 0.2,
+   "def": 0.03
+  },
+  "x.animStyle": {
+   "t": "seg",
+   "opts": [
+    "slide",
+    "fade",
+    "zoom",
+    "none"
+   ]
+  },
+  "x.animSecs": {
+   "t": "num",
+   "min": 0.1,
+   "max": 0.8
+  },
+  "x.animGeo": {
+   "t": "switch"
+  },
+  "s.updatesOn": {
+   "t": "switch"
+  },
+  "s.updatesHours": {
+   "t": "seg",
+   "opts": [
+    1,
+    3,
+    6,
+    12,
+    24
+   ]
+  }
+ },
+ "actions": {
+  "a.wallpaperRandom": {
+   "danger": false
+  },
+  "a.reloadShell": {
+   "danger": false
+  },
+  "a.notifsClear": {
+   "danger": true
+  },
+  "a.netScan": {
+   "danger": false
+  },
+  "a.btScan": {
+   "danger": false
+  },
+  "a.kdcRestart": {
+   "danger": false
+  },
+  "a.lsScan": {
+   "danger": false
+  },
+  "a.lsRestart": {
+   "danger": false
+  },
+  "a.lockNow": {
+   "danger": false
+  },
+  "a.clipClear": {
+   "danger": true
+  },
+  "a.shotRegion": {
+   "danger": false
+  },
+  "a.shotScreen": {
+   "danger": false
+  },
+  "a.clean.tmp": {
+   "danger": true
+  },
+  "a.clean.core": {
+   "danger": true
+  },
+  "a.clean.cache": {
+   "danger": true
+  },
+  "a.clean.trash": {
+   "danger": true
+  },
+  "a.clean.all": {
+   "danger": true
+  },
+  "a.layout.dwindle": {
+   "danger": false
+  },
+  "a.layout.tile": {
+   "danger": false
+  },
+  "a.layout.scroller": {
+   "danger": false
+  },
+  "a.layout.monocle": {
+   "danger": false
+  },
+  "a.layout.grid": {
+   "danger": false
+  },
+  "a.dwmPrev": {
+   "danger": false
+  },
+  "a.dwmNext": {
+   "danger": false
+  },
+  "a.dwmMfactDown": {
+   "danger": false
+  },
+  "a.dwmMfactUp": {
+   "danger": false
+  },
+  "a.dwmNmasterDown": {
+   "danger": false
+  },
+  "a.dwmNmasterUp": {
+   "danger": false
+  },
+  "a.dwmZoom": {
+   "danger": false
+  },
+  "a.dwmFloat": {
+   "danger": false
+  },
+  "a.picomStart": {
+   "danger": false
+  },
+  "a.picomReload": {
+   "danger": false
+  },
+  "a.picomRestart": {
+   "danger": false
+  },
+  "a.picomStop": {
+   "danger": true
+  },
+  "a.animApply": {
+   "danger": false
+  },
+  "a.updatesCheck": {
+   "danger": false
+  },
+  "a.mangoReload": {
+   "danger": false
+  },
+  "a.restartShell": {
+   "danger": false
+  }
+ }
+}

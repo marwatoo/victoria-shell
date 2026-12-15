@@ -1,0 +1,5 @@
+singleton Switcher Switcher.qml
+SwitcherBody SwitcherBody.qml
+SwitcherWindowWayland SwitcherWindowWayland.qml
+SwitcherIcons SwitcherIcons.qml
+SwitcherThumbs SwitcherThumbs.qml
