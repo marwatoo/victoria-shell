@@ -1,0 +1,3 @@
+# PAM service used by the MARWATU lock screen (Lock.qml). Password check only.
+# Debian / Ubuntu / Arch / Fedora all accept pam_unix for a normal local account.
+auth    required    pam_unix.so

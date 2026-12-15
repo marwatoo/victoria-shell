@@ -1,0 +1,10 @@
+singleton Config Config.qml
+singleton Deps Deps.qml
+singleton Icons Icons.qml
+singleton Marwatu Marwatu.qml
+singleton Settings Settings.qml
+StateFile StateFile.qml
+singleton Store Store.qml
+singleton Theme Theme.qml
+singleton Ui Ui.qml
+singleton Session Session.qml

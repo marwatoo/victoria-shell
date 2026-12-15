@@ -1,0 +1,6 @@
+singleton Lock Lock.qml
+LockBlur LockBlur.qml
+LockBody LockBody.qml
+LockSurfaceX11 LockSurfaceX11.qml
+LockSurfaceWayland LockSurfaceWayland.qml
+LockWayland LockWayland.qml
