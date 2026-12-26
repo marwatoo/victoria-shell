@@ -1,0 +1,12 @@
+qs -c dwm-bar &
+picom --config ./.config/picom/dwm.conf
+lxpolkit &
+setxkbmap -option grp:caps_toggle fr,ma &
+libinput-gestures-setup start &
+xset b off &
+/usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd &
+xfce4-power-manager &
+xfce4-screensaver &
+#blueman-applet &
+#slstatus &
+#pnmixer &
