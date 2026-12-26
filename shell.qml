@@ -75,6 +75,23 @@ ShellRoot {
         function page(name: string): void { SettingsApp.show(name); }
     }
 
+    LazyLoader {
+        active: YtSubs.open
+        component: YtWindow {}
+    }
+    LazyLoader {
+        active: Iptv.open
+        component: IptvWindow {}
+    }
+    IpcHandler {
+        target: "iptv"
+        function toggle(): void { Iptv.toggle(); }
+    }
+    IpcHandler {
+        target: "ytplayer"
+        function toggle(): void { YtSubs.toggle(); }
+    }
+
     // popup cards (wifi, power) - one overlay per monitor
     Component { id: panelsX11; PanelsWindowX11 {} }
     Component { id: panelsWayland; PanelsWindowWayland {} }

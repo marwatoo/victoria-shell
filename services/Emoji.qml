@@ -25,7 +25,7 @@ Singleton {
     Timer {
         id: freeTimer
         interval: 30000
-        onTriggered: { root.keep = false; root.all = []; root.groups = []; root.ready = false; }
+        onTriggered: { root.keep = false; root.all = []; root.groups = []; root.ready = false; gc(); }
     }
 
     FileView {

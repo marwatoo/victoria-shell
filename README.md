@@ -15,6 +15,7 @@ A desktop shell for **MangoWC (Wayland)** and **dwm (X11)**, built on [Quickshel
 - **Alt+Tab switcher** (MangoWC): icons or thumbnails, per window or per app
 - **Settings app** for the shell and for the window manager (MangoWC shortcuts, rules, layouts, animations, startup; dwm tags and picom)
 - **KDE Connect** and **LocalSend** integration, **yt-dlp** downloader and YouTube browser
+- **Live TV** (M3U playlists) in the player
 - **Browser remote control**: use a phone as touchpad, keyboard and media remote
 - Themes for foot, micro and st that follow the shell colours
 
@@ -22,7 +23,7 @@ A desktop shell for **MangoWC (Wayland)** and **dwm (X11)**, built on [Quickshel
 
 | | Debian 13 (trixie) | Fedora 45 |
 |---|---|---|
-| Quickshell | not in trixie, see [below](#quickshell) | in the official repos |
+| Quickshell | not in trixie, see [below](#5-quickshell) | in the official repos |
 | MangoWC | [butterrepo](https://justaguy.dev/drew/butterrepo) (community APT repo) | [Terra](https://terra.fyralabs.com) repo |
 | Fonts | a Nerd Font v3 (JetBrainsMono Nerd Font by default) | same |
 
@@ -207,6 +208,15 @@ Same folders as before (`core/ bar/ cards/ services/ wm/ dock/ lock/ windows/ th
   `settings/SettingsBody` + `SettingsWindow{X11,Wayland}`. `shell.qml` loads the right frame. The dock and bar are plain panel windows on both.
 - `core/Deps.qml` checks the programs of the current session and prints install hints for apt, dnf or pacman.
 
+## Memory use
+* **KDE Connect** is on by default and keeps `scripts/kdc.py` running (about 27 MB just to load, measured with Python 3.12). If you do not use it, switch it off in Settings > KDE Connect.
+* **LocalSend** and **Remote control** are off by default; each starts its own Python helper when switched on.
+* Popup cards are only created while open. The emoji data is dropped 30 seconds after the picker closes, followed by a QML garbage collection (effect not measured).
+* dwm: the keyboard layout watcher (`scripts/marwatu-xkb.py watch`) imports less at startup (about 14 MB before, 11 MB now, measured on a virtual X server).
+* To see what uses memory (figures in KB):
+  `ps -eo rss,pid,args --sort=-rss | grep -E 'qs -c|quickshell|victoria|marwatu' | grep -v grep`
+* Optional, not tested here: `QSG_RENDER_LOOP=basic qs -c victoria-shell` may save some memory, but animations could be less smooth.
+
 ## Moving from dwm-bar / mango-bar
 - State is copied once from `~/.local/state/dwm-bar` or `mango-bar` (whichever matches the session) to `~/.local/state/victoria-shell`; the old folder is left alone.
 - Change `qs -c dwm-bar` / `qs -c mango-bar` to `qs -c victoria-shell` in `start.sh`, your mango config and your key bindings.
@@ -252,6 +262,25 @@ The overlay takes the keyboard while it is open: Tab / arrows step, **letting go
 * **Cycle between:** *windows* (one stop per window, most recently used first) or *apps* (one stop per app, raises its last used window). `switcher nextwindow | prevwindow` (Alt+`) steps through the windows of the focused app only.
 * **Group windows by app:** in *windows* mode, windows of one app sit together (separated in the icon bar, count badge on the others).
 * Not run on a real session yet. Look for errors mentioning `Switcher` in `qs -c victoria-shell`.
+
+## Plugins
+Switched on in Settings > Plugins.
+
+### YouTube
+Settings > Plugins > **YouTube**. IPC commands, run with `qs -c victoria-shell ipc call yt ...`:
+
+* `toggle` (SUPER+CTRL+v): the picker, with YouTube links from the clipboard history and the browser history.
+* `play`: play the last link at once (clipboard first, else browser history).
+* `open <url>`: open that link.
+
+Reading browser history needs `sqlite3`; thumbnails and titles need `curl`. Read by `scripts/yt-history.sh` and `scripts/yt-list.sh`:
+Firefox, Zen, LibreWolf, Chrome, Chromium, Brave, Vivaldi, Edge and Opera.
+Brave Origin is covered in both `~/.config/BraveSoftware/Brave-Origin` and `Brave-Origin-Nightly` (listed as **Brave** in the picker).
+To add another Chromium-based browser, add its config folder to both scripts.
+
+### Live TV and player upgrades
+Settings > Plugins > **Live TV**, then `qs -c victoria-shell ipc call iptv toggle`. M3U import, groups, search, logos, check / remove broken, export.
+Channels that need a user agent or referrer open in mpv. Player keys: Space, arrows, M, F, Esc. The **External** button lists the players installed.
 
 ## Known gaps
 - Mango's Wayland dock is now the dwm one (two anchors plus an explicit size) rather than mango-bar's stretched surface.

@@ -51,13 +51,6 @@ MwPage {
             onPicked: v => Settings.set("dockPosition", v)
         }
         MwSegRow {
-            title: "Alignment"
-            subtitle: "Along that edge"
-            options: [{ v: "start", label: "Start" }, { v: "center", label: "Center" }, { v: "end", label: "End" }]
-            current: Settings.dockAlign
-            onPicked: v => Settings.set("dockAlign", v)
-        }
-        MwSegRow {
             title: "Hiding"
             subtitle: "Auto-hide: it slides away until the pointer touches the screen edge. "
                       + "When a window is open: it hides while the tags you look at have windows"

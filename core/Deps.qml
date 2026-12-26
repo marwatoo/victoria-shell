@@ -12,9 +12,9 @@ Singleton {
 
     // ---- dwm (X11): dwm-ipc's `dwm-msg`, xprop (window class), python3 (picom / start.sh / keyboard helpers)
     readonly property var requiredDwm: ["dwm-msg", "nmcli", "notify-send", "python3", "xprop"]
-    readonly property var optionalDwm: ["picom", "flameshot", "nitrogen", "setxkbmap", "xset", "redshift", "xclip", "xdotool"]
+    readonly property var optionalDwm: ["picom", "flameshot", "slop", "nitrogen", "setxkbmap", "xset", "redshift", "xclip", "xdotool"]
     // ---- mango (Wayland)
-    readonly property var requiredMango: ["mmsg", "nmcli", "notify-send", "wl-copy", "wl-paste", "grim", "slurp", "wlsunset"]
+    readonly property var requiredMango: ["mmsg", "nmcli", "notify-send", "wl-copy", "wl-paste", "grim", "wlsunset"]
     readonly property var optionalMango: ["swappy", "wf-recorder", "wlrctl", "wtype", "openssl"]
     // ---- both
     readonly property var optionalCommon: ["brightnessctl", "systemctl", "loginctl", "powerprofilesctl", "upower", "bluetoothctl", "wpctl", "xdg-open", "curl", "sqlite3", "celluloid", "yt-dlp", "ffmpeg", "ffprobe", "dbus-monitor", "systemd-inhibit"]

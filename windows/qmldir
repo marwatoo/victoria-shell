@@ -4,3 +4,9 @@ OsdWindowWayland OsdWindowWayland.qml
 ToastsBody ToastsBody.qml
 ToastsWindowX11 ToastsWindowX11.qml
 ToastsWindowWayland ToastsWindowWayland.qml
+YtBody 1.0 YtBody.qml
+YtPlayer 1.0 YtPlayer.qml
+YtButton 1.0 YtButton.qml
+YtBar 1.0 YtBar.qml
+YtWindow 1.0 YtWindow.qml
+IptvWindow 1.0 IptvWindow.qml

@@ -1,0 +1,38 @@
+singleton Audio Audio.qml
+BatteryWatch BatteryWatch.qml
+singleton Brightness Brightness.qml
+singleton Browsers Browsers.qml
+singleton Caffeine Caffeine.qml
+singleton Clean Clean.qml
+singleton Clip Clip.qml
+singleton Convert Convert.qml
+DirLister DirLister.qml
+singleton Emoji Emoji.qml
+singleton Files Files.qml
+singleton Kdc Kdc.qml
+singleton Launcher Launcher.qml
+singleton LocalSend LocalSend.qml
+singleton Media Media.qml
+singleton Net Net.qml
+singleton NightLight NightLight.qml
+singleton Notifs Notifs.qml
+singleton Osd Osd.qml
+PowerAuto PowerAuto.qml
+singleton Privacy Privacy.qml
+singleton Qr Qr.qml
+singleton Remote Remote.qml
+singleton Screenshot Screenshot.qml
+singleton SysInfo SysInfo.qml
+singleton ThemeSchedule ThemeSchedule.qml
+singleton TimeCtl TimeCtl.qml
+singleton Updates Updates.qml
+singleton Vpn Vpn.qml
+singleton Wallpaper Wallpaper.qml
+singleton Weather Weather.qml
+singleton Yt Yt.qml
+singleton YtSubs YtSubs.qml
+singleton YtDl YtDl.qml
+singleton YtList YtList.qml
+Inhibitor Inhibitor.qml
+RegionPicker RegionPicker.qml
+singleton Iptv Iptv.qml

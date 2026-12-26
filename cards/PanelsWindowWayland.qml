@@ -19,5 +19,5 @@ PanelWindow {
     // every open panel takes the keyboard right away (arrows / Enter / Esc work without a click first)
     WlrLayershell.keyboardFocus: body.active ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-    PanelsBody { id: body; anchors.fill: parent; screen: frame.screen }
+    PanelsBody { id: body; anchors.fill: parent; screen: frame.modelData }
 }

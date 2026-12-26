@@ -10,9 +10,8 @@ Needs only python3 and libX11 (no xkb-switch / xkblayout-state). The layout list
 (the _XKB_RULES_NAMES property on the root window, the same one `setxkbmap -query` prints) on every poll, so a layout list
 changed by setxkbmap after the bar started is noticed at once. `setxkbmap -query` is only the fallback.
 """
+# this script stays running (watch), so subprocess and ctypes.util are imported only if needed: saves memory
 import ctypes
-import ctypes.util
-import subprocess
 import sys
 import time
 
@@ -31,8 +30,11 @@ class XkbStateRec(ctypes.Structure):
 
 
 def open_display():
-    name = ctypes.util.find_library('X11') or 'libX11.so.6'
-    x11 = ctypes.CDLL(name)
+    try:
+        x11 = ctypes.CDLL('libX11.so.6')
+    except OSError:
+        from ctypes.util import find_library
+        x11 = ctypes.CDLL(find_library('X11') or 'libX11.so')
     x11.XOpenDisplay.restype = ctypes.c_void_p
     x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
     x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
@@ -80,6 +82,7 @@ def server_layouts(x11, dpy):
 
 
 def layouts():
+    import subprocess
     try:
         out = subprocess.run(['setxkbmap', '-query'], capture_output=True, text=True, timeout=3).stdout
     except (OSError, subprocess.SubprocessError):

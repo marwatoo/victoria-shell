@@ -69,6 +69,7 @@ for cfg in \
     "$HOME/.config/chromium" \
     "$HOME/.config/BraveSoftware/Brave-Browser" \
     "$HOME/.config/BraveSoftware/Brave-Origin" \
+    "$HOME/.config/BraveSoftware/Brave-Origin-Nightly" \
     "$HOME/.config/vivaldi" \
     "$HOME/.config/microsoft-edge" \
     "$HOME/.var/app/com.google.Chrome/config/google-chrome" \

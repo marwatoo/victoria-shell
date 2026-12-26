@@ -114,9 +114,7 @@ PanelWindow {
     }
     readonly property real unzoomedLen: slotLens.reduce((a, b) => a + b, 0)
     readonly property real restLen: unzoomedLen + 2 * padMain
-    readonly property real restStart: Settings.dockAlign === "start" ? 12
-                                    : Settings.dockAlign === "end" ? mainLen - restLen - 12
-                                    : Math.round((mainLen - restLen) / 2)
+    readonly property real restStart: Math.round((mainLen - restLen) / 2)
     readonly property real contentStart: restStart + padMain
 
     // the pointer along the dock, and how much the icons are zoomed (eases in and out)
@@ -126,8 +124,8 @@ PanelWindow {
 
     // Zoom without the icon under the pointer running away: the point of the dock under the pointer stays where it is, the
     // icons around it grow and push their neighbours outwards. u = that point measured along the unzoomed dock.
-    readonly property var lay: calc(slotLens, slotZoom, pitch, contentStart, padMain, maxZoom, zoomAmt, mouseMain)
-    function calc(W, canZoom, P, cs, pad, Z, amt, mouse) {
+    readonly property var lay: calc(slotLens, slotZoom, pitch, contentStart, padMain, maxZoom, zoomAmt, mouseMain, mainLen)
+    function calc(W, canZoom, P, cs, pad, Z, amt, mouse, len) {
         const n = W.length;
         const offs = [];                       // where each slot starts along the unzoomed dock
         let total = 0;
@@ -154,9 +152,13 @@ PanelWindow {
             }
             return acc;
         }
+        // zooming must not push either end off the screen: shift the whole dock back inside
+        const a = cs + T(0) - pad, b = cs + T(total) + pad;
+        const lo = Math.min(12, cs - pad), hi = Math.max(len - 12, cs + total + pad);
+        const d = a < lo ? lo - a : (b > hi ? Math.max(hi - b, lo - a) : 0);
         const starts = [], sizes = [];
-        for (let i = 0; i < n; i++) { starts.push(cs + T(offs[i])); sizes.push(W[i] * S[i]); }
-        return { starts: starts, sizes: sizes, scales: S, panelStart: cs + T(0) - pad, panelEnd: cs + T(total) + pad };
+        for (let i = 0; i < n; i++) { starts.push(cs + d + T(offs[i])); sizes.push(W[i] * S[i]); }
+        return { starts: starts, sizes: sizes, scales: S, panelStart: a + d, panelEnd: b + d };
     }
 
     // window coordinates -> screen coordinates (for the context menu, which lives in the full-screen popup layer)

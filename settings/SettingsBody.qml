@@ -34,6 +34,8 @@ Item {
         { id: "sound",         title: "Sound",               group: "Devices",      icon: Theme.icVolHigh, kw: "audio volume microphone output input speaker pipewire mute" },
         { id: "input",         title: "Keyboard & Mouse",    group: "Devices",      icon: Theme.icKeyboard, wm: "mango", kw: "keyboard layout repeat touchpad mouse tap natural scroll caps lock" },
         { id: "power",         title: "Power & Battery",     group: "Devices",      icon: Theme.icBat[10], kw: "battery profile performance saver suspend lock lockscreen password idle charge caffeine" },
+        { id: "iptv",          title: "Live TV",             group: "Plugins",      icon: g(0xf0502), kw: "iptv tv m3u live channels" },
+        { id: "youtube",       title: "YouTube",             group: "Plugins",      icon: g(0xf05c3), kw: "youtube video player subscriptions channels mpv celluloid clapper" },
         { id: "datetime",      title: "Date & Time",         group: "System",       icon: Theme.icClock, kw: "clock time date timezone ntp 24 hour calendar week format" },
         { id: "privacy",       title: "Privacy & Clipboard", group: "System",       icon: Theme.icClipboard, kw: "clipboard history privacy microphone camera screenshot" },
         { id: "clean",         title: "Clean",               group: "System",       icon: Theme.icTrashAll, kw: "clean cleanup tmp temp temporary cache trash bin core dump free space delete disk" },
@@ -406,7 +408,7 @@ Item {
 
     // ---------------------------------------------------------------- pages
     readonly property var comps: ({
-        appearance: compAppearance, bar: compBar, dock: compDock, switcher: compSwitcher, notifications: compNotifications,
+        appearance: compAppearance, bar: compBar, dock: compDock, youtube: compYoutube, iptv: compIptv, switcher: compSwitcher, notifications: compNotifications,
         network: compNetwork, bluetooth: compBluetooth, kdeconnect: compKdeConnect, localsend: compLocalSend, remote: compRemote,
         display: compDisplay, sound: compSound, input: compInput, power: compPower,
         datetime: compDatetime, privacy: compPrivacy, clean: compClean, apps: compApps,
@@ -418,6 +420,8 @@ Item {
     })
     Component { id: compAppearance;    MwPageAppearance {} }
     Component { id: compBar;           MwPageBar {} }
+    Component { id: compIptv;          MwPageIptv {} }
+    Component { id: compYoutube;       MwPageYoutube {} }
     Component { id: compDock;          MwPageDock {} }
     Component { id: compSwitcher;      MwPageSwitcher {} }
     Component { id: compNotifications; MwPageNotifications {} }

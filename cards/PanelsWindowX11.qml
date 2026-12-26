@@ -21,5 +21,5 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     aboveWindows: true
 
-    PanelsBody { id: body; anchors.fill: parent; screen: frame.screen }
+    PanelsBody { id: body; anchors.fill: parent; screen: frame.modelData }
 }

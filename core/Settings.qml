@@ -140,6 +140,15 @@ Singleton {
     property bool emojiTones: false
     property bool emojiSimple: false
     property string ytdlFolder: ""
+    property bool ytEnabled: false
+    property int ytVolume: 80
+    property bool ytHideShorts: false
+    property bool iptvEnabled: false
+    property string iptvPlayer: "builtin"   // builtin | web | an external player id
+    property string ytPlayer: "builtin"
+    property int ytQuality: 1080          // built-in player: highest picture height
+    property bool ytSubsOpen: true        // player sidebar: groups expanded
+    property bool ytHistoryOpen: true
     property bool kdcEnabled: true
 
     // ---- LocalSend (LocalSend.qml + localsend.py). Off until switched on in Settings > LocalSend
@@ -210,7 +219,7 @@ Singleton {
                                  "clipPersist", "clipTtlHours", "clipMaxItems",
                                  "terminal", "wallpaperDir", "wallpaperTransition", "wallpaperDuration",
                                  "filesStart", "filesHidden", "filesSort", "emojiCols", "emojiTones", "emojiSimple",
-                                 "ytdlFolder", "kdcEnabled", "tagIcons", "tagNames", "tagDisplay",
+                                 "ytdlFolder", "ytEnabled", "ytVolume", "ytHideShorts", "iptvEnabled", "iptvPlayer", "ytPlayer", "ytQuality", "ytSubsOpen", "ytHistoryOpen", "kdcEnabled", "tagIcons", "tagNames", "tagDisplay",
                                  "localsendEnabled", "localsendAlias", "localsendPort", "localsendHttps", "localsendDir", "localsendPin", "localsendAccept",
                                  "remoteEnabled", "remotePort", "remoteHttps",
                                  "dockEnabled", "dockMonitors", "dockPosition", "dockAlign", "dockHide", "dockReserve", "dockIconSize", "dockZoom", "dockZoomPct",
