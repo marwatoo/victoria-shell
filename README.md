@@ -1,6 +1,6 @@
 # Victoria Shell
 
-A desktop shell for **MangoWC (Wayland)** and **dwm (X11)** (through [dwm-ipc-qs](https://github.com/marwatoo/dwm-ipc-qs)), built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app. It replaces the separate `dwm-bar` and `mango-bar` configs.
+A desktop shell for **MangoWC (Wayland)** and **dwm (X11)**, built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app. It replaces the separate `dwm-bar` and `mango-bar` configs.
 
 ![Victoria Shell on MangoWC, Debian 13](screen.png)
 
@@ -151,50 +151,20 @@ curl -LO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBra
 unzip JetBrainsMono.zip && rm JetBrainsMono.zip && fc-cache -f
 ```
 
-## Install: dwm (X11) instead of MangoWC
+<details>
+<summary><b>dwm (X11) session instead of MangoWC</b></summary>
 
-Victoria Shell needs [**marwatoo/dwm-ipc-qs**](https://github.com/marwatoo/dwm-ipc-qs) for dwm: dwm 6.8 with the dwm-ipc patch (`dwm` and `dwm-msg`) and Quickshell integration (`quickbar = 1` hides dwm's own bar and systray and leaves Quickshell's windows unmanaged). A stock dwm will not work.
-
-### 1. Packages (Debian 13)
-
-```bash
-# to build dwm
-sudo apt install build-essential libx11-dev libxinerama-dev libxft-dev libfreetype-dev libfribidi-dev libyajl-dev
-# to run the session and the shell
-sudo apt install xorg xinit x11-utils x11-xkb-utils x11-xserver-utils network-manager libnotify-bin python3 \
-    stterm picom lxpolkit flameshot nitrogen redshift xclip xdotool
-```
-
-Install Quickshell and a Nerd Font as in steps 5 and 6 of the Debian instructions above. dwm's `config.h` asks for `JetBrainsMonoNL NFP`, which is in the same JetBrainsMono download.
-
-### 2. Build dwm
-
-Clone into `~/.config/dwm`, where the shell looks for `config.h`:
+Required: `dwm-msg` (from the dwm-ipc patch, build it from your dwm source), `nmcli`, `notify-send`, `python3`, `xprop`. Optional: `picom`, `flameshot`, `nitrogen`, `setxkbmap`, `xset`, `redshift`, `xclip`, `xdotool`.
 
 ```bash
-git clone https://github.com/marwatoo/dwm-ipc-qs.git ~/.config/dwm
-cd ~/.config/dwm
-sudo make clean install
+# Debian 13
+sudo apt install network-manager libnotify-bin python3 x11-utils picom flameshot nitrogen x11-xkb-utils x11-xserver-utils redshift xclip xdotool
+# Fedora 45
+sudo dnf install NetworkManager libnotify python3 xorg-x11-utils picom flameshot nitrogen setxkbmap xorg-x11-server-utils redshift xclip xdotool
 ```
 
-If you already have a `~/.config/dwm`, move it aside first. Start dwm with `exec dwm` in `~/.xinitrc`, or see the dwm-ipc-qs README for a display-manager entry.
-
-### 3. Autostart
-
-After [installing Victoria Shell](#install-victoria-shell), copy its start script:
-
-```bash
-cp ~/.config/quickshell/victoria-shell/dwm/start.sh ~/.config/dwm/start.sh
-chmod +x ~/.config/dwm/start.sh
-```
-
-dwm runs it at start-up and it starts the shell (`qs -c victoria-shell`). Edit it to suit your machine: it sets the `fr,ma` keyboard layouts, expects `~/.config/picom/dwm.conf`, and starts a few programs not listed above. For the MangoWC steps under "Install Victoria Shell", skip **Autostart**; the lock screen and notification daemon steps still apply.
-
-### Keybindings
-
-Use the `config.h` from dwm-ipc-qs. It already binds the launcher, power menu, panels, volume and brightness keys to the shell. The copy in this repo's `dwm/` folder is different (it still uses rofi for the launcher and power menu).
-
-Some bindings call personal scripts, with `/home/marwa/` paths in places. Change or remove those in `config.h`, then rebuild.
+See `dwm/config.h` and `dwm/start.sh` for the dwm side (dwm-ipc patch and `quickbar` handling).
+</details>
 
 ## Install Victoria Shell
 

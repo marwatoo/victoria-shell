@@ -185,13 +185,16 @@ PanelWindow {
 
         // what takes the pointer: hidden = a thin strip along the screen edge that wakes the dock; shown = the panel, and the room
         // zoomed icons pop out into while the pointer is over it
+        // (a hiding dock's shown area is never narrower than the strip that woke it, or it would hide and show in a loop)
         Item {
             id: hit
             // the label of the hovered icon must be inside the mask too (a window mask clips what is drawn outside it, at least on X11)
             readonly property real lab: (hh.hovered && win.shown && Settings.dockLabels) ? win.labelRoom : 0
             readonly property real pop: (hh.hovered && win.maxZoom > 1) ? win.rise : 0
-            readonly property real m0: win.shown ? (lab > 0 ? Math.min(win.lay.panelStart, win.tipLo) : win.lay.panelStart) : win.restStart - 24
-            readonly property real m1: win.shown ? (lab > 0 ? Math.max(win.lay.panelEnd, win.tipHi) : win.lay.panelEnd) : win.restStart + win.restLen + 24
+            readonly property real m0: !win.shown ? win.restStart - 24
+                : Math.min(win.lay.panelStart, lab > 0 ? win.tipLo : win.lay.panelStart, win.wantsHidden ? win.restStart - 24 : win.lay.panelStart)
+            readonly property real m1: !win.shown ? win.restStart + win.restLen + 24
+                : Math.max(win.lay.panelEnd, lab > 0 ? win.tipHi : win.lay.panelEnd, win.wantsHidden ? win.restStart + win.restLen + 24 : win.lay.panelEnd)
             readonly property real c0: win.shown ? (win.pos === "left" ? 0 : win.crossPos - pop - lab) : (win.pos === "left" ? 0 : win.crossSize - 4)
             readonly property real cl: win.shown ? (win.pos === "left" ? win.crossPos + win.thick + pop + lab : win.crossSize - c0) : 4
             x: win.horizontal ? m0 : c0

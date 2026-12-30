@@ -12,8 +12,7 @@ import "../core"
 //
 //   list = [{ id, appId, instance, title, activated, mon, tags }]     appId = WM_CLASS class ("Firefox", "Alacritty")
 //
-// activate(w): dwm has no "focus this window id" command, so it is done with the commands dwm-msg does have:
-//   focusmon (other monitor), view <tag> (the window's tag is not shown), focusstack +-1 (as many steps as it takes).
+// activate(w): marwatu-dwmfocus.py (dwm has no "focus this window id" command).
 // close(w) / closeAll(ws): marwatu-xwin.py sends WM_DELETE_WINDOW (what dwm's killclient does), kills the client if it ignores it.
 Singleton {
     id: root
@@ -121,75 +120,10 @@ Singleton {
     }
 
     // ---------------------------------------------------------------- focusing a window
-    property string wanted: ""             // window id being brought forward
-    property int wantedMon: -1
-    readonly property string tagScript: 'for id in "$@"; do printf "%s\\t" "$id"; $DWM_MSG get_dwm_client "$id" 2>/dev/null | tr -d "\\n"; echo; done'
-
     function activate(w) {
         if (!w) return;
-        const mon = Dwm.monitors[w.mon];
-        if (!mon || !mon.clients || !mon.clients.all) return;
-        wanted = String(w.id);
-        wantedMon = w.mon;
-        // the tags of every window of that monitor decide how many steps focusstack needs
-        tagProc.command = ["sh", "-c", tagScript, "sh"].concat(mon.clients.all.map(String));
-        tagProc.running = true;
-    }
-    Process {
-        id: tagProc
-        environment: ({ DWM_MSG: Dwm.baseStr })
-        stdout: StdioCollector { onStreamFinished: root.gotTags(text) }
-    }
-    function gotTags(text) {
-        const tags = {};
-        for (const ln of text.split("\n")) {
-            if (ln.trim() === "") continue;
-            const p = ln.split("\t");
-            let j = null;
-            try { j = JSON.parse(p.slice(1).join("\t")); } catch (e) { }
-            tags[p[0]] = tagMask(j);
-        }
-        const cmds = plan(wanted, wantedMon, tags);
-        if (cmds.length === 0) return;
-        Quickshell.execDetached(["sh", "-c", cmds.map(c => Dwm.baseStr + " run_command " + c).join("\n")]);
+        Quickshell.execDetached(["python3", Quickshell.shellPath("scripts/marwatu-dwmfocus.py"), String(w.id)].concat(Dwm.base));
         Dwm.settle();
-    }
-
-    // dwm-msg arguments (after run_command), in order, that put the focus on window `target` of monitor index `mi`
-    function plan(target, mi, tags) {
-        const cmds = [];
-        const mons = Dwm.monitors;
-        const mon = mons[mi];
-        if (!mon) return cmds;
-        const si = mons.findIndex(m => m.is_selected);
-        if (si >= 0 && si !== mi) {                                   // focusmon walks the monitors in order
-            const steps = ((mi - si) % mons.length + mons.length) % mons.length;
-            for (let i = 0; i < steps; i++) cmds.push("focusmon 1");
-        }
-        const T = tags[target] || 0;
-        let shown = mon.tag_state && mon.tag_state.selected ? mon.tag_state.selected : 0;
-        let focused = mon.clients && mon.clients.selected !== undefined ? String(mon.clients.selected) : "";
-        const all = (mon.clients.all || []).map(String);
-        if (T > 0 && (T & shown) === 0) {
-            const low = T & -T;                                       // the lowest tag the window is on
-            cmds.push("view " + low);
-            shown = low;
-            // dwm now focuses the first window of its focus stack that can be seen
-            const stack = (mon.clients.stack || []).map(String);
-            focused = "";
-            for (const id of stack) if ((tags[id] & shown) !== 0) { focused = id; break; }
-        }
-        const visible = all.filter(id => (tags[id] & shown) !== 0);
-        const to = visible.indexOf(String(target));
-        if (to < 0) return cmds;
-        let from = visible.indexOf(focused);
-        if (from < 0) from = 0;
-        if (from === to) return cmds;
-        const n = visible.length;
-        const fwd = (to - from + n) % n;
-        const back = n - fwd;
-        for (let i = 0; i < Math.min(fwd, back); i++) cmds.push(fwd <= back ? "focusstack 1" : "focusstack -1");
-        return cmds;
     }
 
     // ---------------------------------------------------------------- closing
