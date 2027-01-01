@@ -1,6 +1,6 @@
 # Victoria Shell
 
-A desktop shell for **MangoWC (Wayland)** and **dwm (X11)**, built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app. It replaces the separate `dwm-bar` and `mango-bar` configs.
+A desktop shell for **MangoWC (Wayland)**, **labwc (Wayland)** and **dwm (X11)**, built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app. It replaces the separate `dwm-bar` and `mango-bar` configs.
 
 ![Victoria Shell on MangoWC, Debian 13](screen.png)
 
@@ -12,22 +12,25 @@ A desktop shell for **MangoWC (Wayland)** and **dwm (X11)**, built on [Quickshel
 - **Cards** (popups): audio and per-app volume, brightness, media (MPRIS), Wi-Fi/network, Bluetooth, battery and power profiles, weather, clipboard history, emoji picker, files, wallpaper, screenshots, night light, QR codes, updates, system info
 - **Launcher**, **notification daemon** with history, **OSD** for volume and brightness
 - **Lock screen** (ext-session-lock on Wayland, PAM password check)
-- **Alt+Tab switcher** (MangoWC): icons or thumbnails, per window or per app
-- **Settings app** for the shell and for the window manager (MangoWC shortcuts, rules, layouts, animations, startup; dwm tags and picom)
+- **Alt+Tab switcher** (MangoWC and labwc): icons or thumbnails, per window or per app
+- **Settings app** for the shell and for the window manager (MangoWC shortcuts, rules, layouts, animations, startup; labwc input, theme, workspaces, menu, rules, shortcuts; dwm tags and picom)
 - **KDE Connect** and **LocalSend** integration, **yt-dlp** downloader and YouTube browser
 - **Live TV** (M3U playlists) in the player
 - **Browser remote control**: use a phone as touchpad, keyboard and media remote
-- Themes for foot, micro and st that follow the shell colours
+- Themes for foot, micro, st and labwc that follow the shell colours
 
 ## Requirements
 
 | | Debian 13 (trixie) | Fedora 45 |
 |---|---|---|
-| Quickshell | not in trixie, see [below](#5-quickshell) | in the official repos |
+| Quickshell (labwc needs 0.3+) | not in trixie, see [below](#5-quickshell) | in the official repos |
 | MangoWC | [butterrepo](https://justaguy.dev/drew/butterrepo) (community APT repo) | [Terra](https://terra.fyralabs.com) repo |
+| labwc 0.8.3+ (instead of MangoWC) | see [labwc](#labwc) | see [labwc](#labwc) |
 | Fonts | a Nerd Font v3 (JetBrainsMono Nerd Font by default) | same |
 
 The shell checks for its programs at start-up (`core/Deps.qml`) and shows a notification with what is missing. *Required* programs are needed for the shell to work properly; *optional* ones only enable the feature that uses them.
+
+Using labwc? Skip the MangoWC repository and package steps below and see [labwc](#labwc).
 
 ## Install: Debian 13 (trixie) + MangoWC
 
@@ -175,7 +178,7 @@ qs -c victoria-shell          # try it from a terminal first and watch for error
 
 Then:
 
-1. **Autostart.** Add the lines from [`mango/config.example.conf`](mango/config.example.conf) to `~/.config/mango/config.conf`. They start the shell (`exec-once=qs -c victoria-shell`) and bind the launcher, power menu, volume and brightness keys, screenshots, panels and Alt+Tab. The last two lines `source=` the theme and settings files that the shell writes.
+1. **Autostart** (MangoWC; for labwc see [labwc](#labwc)). Add the lines from [`mango/config.example.conf`](mango/config.example.conf) to `~/.config/mango/config.conf`. They start the shell (`exec-once=qs -c victoria-shell`) and bind the launcher, power menu, volume and brightness keys, screenshots, panels and Alt+Tab. The last two lines `source=` the theme and settings files that the shell writes.
 2. **Lock screen.** Install the PAM service (password check through `pam_unix`):
    ```bash
    sudo install -m 644 ~/.config/quickshell/victoria-shell/pam/marwatu /etc/pam.d/marwatu
@@ -190,11 +193,12 @@ Then:
 |---|---|---|---|---|---|---|
 | X11 (`xcb`) | dwm + picom | `dwm-msg` | client-side lock (`marwatu-xlock.py`) | flameshot | xclip | redshift / gammastep / xsct |
 | Wayland | MangoWC | `mmsg` | ext-session-lock | grim + slurp | wl-clipboard | wlsunset |
+| Wayland, `LABWC_PID` set or `XDG_CURRENT_DESKTOP` contains `labwc` | labwc | ext-workspace + foreign-toplevel | ext-session-lock | grim + slurp | wl-clipboard | wlsunset |
 
-Force one for testing with `VICTORIA_WM=dwm` or `VICTORIA_WM=mango` (windows still follow the real platform).
+Force one for testing with `VICTORIA_WM=dwm`, `VICTORIA_WM=mango` or `VICTORIA_WM=labwc` (windows still follow the real platform).
 
 `wm/Wm.qml` is the only thing the rest of the shell talks to. Pages and services that only make sense for one window
-manager are hidden in the other (dwm: Tags, Layouts, Shortcuts, picom; mango: Windows, Animations, Layouts, Rules, Shortcuts, Keyboard & Mouse).
+manager are hidden in the others (dwm: Tags, Layouts, Shortcuts, picom; mango: Windows, Animations, Layouts, Rules, Shortcuts, Keyboard & Mouse; labwc: Keyboard & Mouse, Windows & theme, Workspaces, Menu, Window rules, Shortcuts, Shutdown, rc.xml, menu.xml).
 The backend for the other session stays idle: no `mmsg` under dwm, no `dwm-msg` or picom under mango, and `~/.config/mango/theme.conf` is never written under X11.
 
 ## Layout
@@ -202,7 +206,8 @@ Same folders as before (`core/ bar/ cards/ services/ wm/ dock/ lock/ windows/ th
 
 - `core/Session.qml` (new): session detection.
 - `services/Remote.qml`, `remote/RemoteBridge.qml`, `scripts/remote.py`, `web/index.html`, `settings/pages/MwPageRemote.qml`: the browser remote control (below).
-- `wm/`: `Wm` (facade), `Dwm` `XKb` `Picom` `Startup` `DwmKeys` `DwmHotkeys` `ToplevelsX11` (dwm); `Mango` `MangoConf` `Binds` `Autostart` `MangoHotkeys` `ToplevelsWayland` (mango); `Hotkeys` and `Toplevels` pick one.
+- `wm/`: `Wm` (facade), `Dwm` `XKb` `Picom` `Startup` `DwmKeys` `DwmHotkeys` `ToplevelsX11` (dwm); `Mango` `MangoConf` `Binds` `Autostart` `MangoHotkeys` `ToplevelsWayland` (mango, also used by labwc); `Labwc` `LabwcConf` `LabwcWorkspaces` `LabwcHotkeys` (labwc); `Hotkeys` and `Toplevels` pick one.
+- `labwc/` holds example config files, `themes/LabwcTheme.qml` writes the shell colours, and `scripts/marwatu-labwc.py` edits the labwc config.
 - Windows that need layer-shell on Wayland but cannot have it on X11 are split into a shared body and one thin frame per platform:
   `cards/PanelsBody` + `PanelsWindow{X11,Wayland}`, `windows/ToastsBody` / `OsdBody` (same), `lock/LockBody` + `LockSurface{X11,Wayland}` + `LockWayland`,
   `settings/SettingsBody` + `SettingsWindow{X11,Wayland}`. `shell.qml` loads the right frame. The dock and bar are plain panel windows on both.
@@ -254,11 +259,11 @@ the browser is remembered. The browser page (`web/index.html`, one file, no depe
 * Not ported from swaytv: the mirror of the TV's Settings panes and the Home / app-switcher navigation (victoria-shell has no TV UI to steer).
 * Like the rest of this shell it is untested on a real session: run `qs -c victoria-shell` from a terminal once and look for errors mentioning `Remote`, `RemoteBridge` or `remote.py`.
 
-## Alt+Tab switcher (mangowc only)
-`switcher/`, Settings > Shell > **Alt+Tab** (hidden on dwm). Bind `qs -c victoria-shell ipc call switcher next | prev` to Alt+Tab / Alt+Shift+Tab (ready-made lines in `mango/config.example.conf`).
+## Alt+Tab switcher (MangoWC and labwc)
+`switcher/`, Settings > Shell > **Alt+Tab** (hidden on dwm). Bind `qs -c victoria-shell ipc call switcher next | prev` to Alt+Tab / Alt+Shift+Tab (ready-made lines in `mango/config.example.conf` and `labwc/rc.xml`).
 The overlay takes the keyboard while it is open: Tab / arrows step, **letting go of Alt picks**, Enter picks, Esc cancels, a click picks. If the overlay did not get the keyboard in time (Alt already released), it stays open until Enter / Esc / click.
 
-* **Style:** icons only, or thumbnails (cards with the app icon, name and window title). No window pictures: mango cannot hand them out.
+* **Style:** icons only, or thumbnails (cards with the app icon, name and window title). No window pictures (mango cannot hand them out, and the switcher does not draw them under labwc either).
 * **Cycle between:** *windows* (one stop per window, most recently used first) or *apps* (one stop per app, raises its last used window). `switcher nextwindow | prevwindow` (Alt+`) steps through the windows of the focused app only.
 * **Group windows by app:** in *windows* mode, windows of one app sit together (separated in the icon bar, count badge on the others).
 * Not run on a real session yet. Look for errors mentioning `Switcher` in `qs -c victoria-shell`.
@@ -288,16 +293,48 @@ Channels that need a user agent or referrer open in mpv. Player keys: Space, arr
 
 ## labwc
 
-Needs Quickshell 0.3+ (for `Quickshell.WindowManager`) and a labwc with ext-workspace support.
+Needs **labwc 0.8.3+** (for ext-workspace) and **Quickshell 0.3+** (for `Quickshell.WindowManager`). The shell has not been widely tested, so run it from a terminal first.
 
-    cp ~/.config/labwc/rc.xml ~/.config/labwc/rc.xml.mine   # keep your own files first
-    cp labwc/* ~/.config/labwc/
+### 1. Packages
 
-The shell detects labwc from `LABWC_PID` (`VICTORIA_WM=labwc` forces it). Settings has pages for keyboard
+Install labwc, then the [required packages](#3-required-packages) (without MangoWC):
+
+```bash
+sudo apt install labwc      # Debian 13
+sudo dnf install labwc      # Fedora
+labwc --version             # should be 0.8.3 or newer
+```
+
+Then install Quickshell ([Debian](#5-quickshell), [Fedora](#2-quickshell-and-required-packages)) and check `qs --version`. Add a [Nerd Font](#6-a-nerd-font), clone the shell and install the PAM service as in [Install Victoria Shell](#install-victoria-shell).
+
+### 2. Example config
+
+The files in `labwc/` start the shell and add its key bindings. **They overwrite files of the same name**, so back up your labwc folder first:
+
+```bash
+[ -d ~/.config/labwc ] && cp -a ~/.config/labwc ~/.config/labwc.bak
+mkdir -p ~/.config/labwc
+cp ~/.config/quickshell/victoria-shell/labwc/* ~/.config/labwc/
+```
+
+Before logging in, check these:
+
+- `environment` sets the keyboard layouts to `fr,ma` (Alt+Shift switches). Change `XKB_DEFAULT_LAYOUT` to yours.
+- Do not also start `waybar`, `mako` or `swaybg`: the shell draws the bar, notifications and wallpaper.
+
+If you would rather keep your own config, just add `qs -c victoria-shell &` to `~/.config/labwc/autostart` and copy the key bindings you want from `labwc/rc.xml`.
+
+Main bindings (Super is `W`): Super+Return terminal (`foot`), Super+Q launcher, Super+Escape power menu, Super+, settings, Super+F1 hotkeys, Super+1 to 5 workspaces (add Shift to move a window), Alt+Tab switcher, Print screenshot. Note that Super+Q opens the launcher, it does not close the window.
+
+### Detection and settings
+
+The shell detects labwc from `LABWC_PID` or `XDG_CURRENT_DESKTOP` (`VICTORIA_WM=labwc` forces it). Settings has pages for keyboard
 and mouse, windows and theme, workspaces, window rules, shortcuts, startup and shutdown, plus
-a point-and-click Menu page,
-and raw editors for rc.xml and menu.xml.
+a point-and-click Menu page, and raw editors for rc.xml and menu.xml. Changes reconfigure labwc.
+With **Follow the shell's colours** on, the shell writes a marked block into `~/.config/labwc/themerc-override`.
 
-Not available under labwc: layouts, moving a window from the bar, window counts on workspaces,
-switching layouts from the bar (the indicator needs labwc 0.8.2+), and the labwc pages in the phone remote.
+### Not available under labwc
 
+Layouts, moving a window from the bar, window counts on workspaces,
+switching layouts from the bar (the layout indicator works), and the labwc pages in the phone remote.
+Workspaces span all monitors.
