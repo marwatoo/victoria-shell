@@ -1,6 +1,6 @@
 # Victoria Shell
 
-A desktop shell for **MangoWC (Wayland)**, **labwc (Wayland)** and **dwm (X11)**, built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app. It replaces the separate `dwm-bar` and `mango-bar` configs.
+A desktop shell for **MangoWC (Wayland)**, **labwc (Wayland)** and **dwm (X11)**, built on [Quickshell](https://quickshell.org). One config, one codebase: bar, dock, launcher, notifications, OSD, lock screen, quick-settings cards, Alt+Tab switcher and a full settings app.
 
 ![Victoria Shell on MangoWC, Debian 13](screen.png)
 
@@ -222,12 +222,6 @@ Same folders as before (`core/ bar/ cards/ services/ wm/ dock/ lock/ windows/ th
   `ps -eo rss,pid,args --sort=-rss | grep -E 'qs -c|quickshell|victoria|marwatu' | grep -v grep`
 * Optional, not tested here: `QSG_RENDER_LOOP=basic qs -c victoria-shell` may save some memory, but animations could be less smooth.
 
-## Moving from dwm-bar / mango-bar
-- State is copied once from `~/.local/state/dwm-bar` or `mango-bar` (whichever matches the session) to `~/.local/state/victoria-shell`; the old folder is left alone.
-- Change `qs -c dwm-bar` / `qs -c mango-bar` to `qs -c victoria-shell` in `start.sh`, your mango config and your key bindings.
-- The panel, toasts, OSD and settings layer-shell namespaces are now `victoria-shell-*` (update any mango `layerrule`). The dock now uses the default namespace.
-- Kept on purpose so existing setups work: the `marwatu-*` helper scripts, `marwatu.conf`, the `marwatu` PAM service and the `# [MARWATU off]` markers.
-
 ## Remote control (browser as remote)
 Settings > Connectivity > **Remote control** (or `qs -c victoria-shell ipc call settings page remote`). Ported from swaytv. It is **off by default**; the switch there
 starts `scripts/remote.py` (a small HTTP + WebSocket server, standard library only), and switching it off stops it again
@@ -286,10 +280,6 @@ To add another Chromium-based browser, add its config folder to both scripts.
 ### Live TV and player upgrades
 Settings > Plugins > **Live TV**, then `qs -c victoria-shell ipc call iptv toggle`. M3U import, groups, search, logos, check / remove broken, export.
 Channels that need a user agent or referrer open in mpv. Player keys: Space, arrows, M, F, Esc. The **External** button lists the players installed.
-
-## Known gaps
-- Mango's Wayland dock is now the dwm one (two anchors plus an explicit size) rather than mango-bar's stretched surface.
-- `./lint.sh` needs `qmllint` (Qt 6 declarative tools). Run it first.
 
 ## labwc
 
