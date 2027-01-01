@@ -4,6 +4,9 @@ singleton Dwm Dwm.qml
 singleton DwmHotkeys DwmHotkeys.qml
 singleton DwmKeys DwmKeys.qml
 singleton Hotkeys Hotkeys.qml
+singleton Labwc Labwc.qml
+singleton LabwcConf LabwcConf.qml
+singleton LabwcHotkeys LabwcHotkeys.qml
 singleton Mango Mango.qml
 singleton MangoConf MangoConf.qml
 singleton MangoHotkeys MangoHotkeys.qml

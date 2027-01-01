@@ -7,6 +7,7 @@ Item {
     id: root
 
     default property alias content: col.data
+    function toTop() { flick.contentY = 0; }
 
     MwFlick {
         id: flick

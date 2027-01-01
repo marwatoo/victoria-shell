@@ -33,3 +33,10 @@ MwPageShortcuts MwPageShortcuts.qml
 MwPageWindows MwPageWindows.qml
 MwPageYoutube 1.0 MwPageYoutube.qml
 MwPageIptv 1.0 MwPageIptv.qml
+MwPageLabwcInput MwPageLabwcInput.qml
+MwPageLabwcWindows MwPageLabwcWindows.qml
+MwPageLabwcWorkspaces MwPageLabwcWorkspaces.qml
+MwPageLabwcRules MwPageLabwcRules.qml
+MwPageLabwcShortcuts MwPageLabwcShortcuts.qml
+MwPageLabwcFile MwPageLabwcFile.qml
+MwPageLabwcMenu MwPageLabwcMenu.qml

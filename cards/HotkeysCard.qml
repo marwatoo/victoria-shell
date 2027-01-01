@@ -71,7 +71,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             elide: Text.ElideMiddle
-            text: (Wm.isDwm ? (DwmKeys.path !== "" ? DwmKeys.path : Config.dwmConfigH) : Config.mangoConfig).replace(Quickshell.env("HOME"), "~")
+            text: (Wm.isDwm ? (DwmKeys.path !== "" ? DwmKeys.path : Config.dwmConfigH) : Wm.isLabwc ? LabwcConf.data.dir + "/rc.xml" : Config.mangoConfig).replace(Quickshell.env("HOME"), "~")
             color: Theme.dim
             font.family: Theme.font; font.pixelSize: Theme.fontSize - 3
         }
@@ -138,7 +138,7 @@ Rectangle {
             wrapMode: Text.Wrap
             color: Theme.dim
             font.family: Theme.font; font.pixelSize: Theme.fontSize
-            text: Hotkeys.missing ? (Wm.isDwm ? "config.h not found.\nSet Config.dwmConfigH in Config.qml." : "Config file not found.\nSet Config.mangoConfig in Config.qml.")
+            text: Hotkeys.missing ? (Wm.isDwm ? "config.h not found.\nSet Config.dwmConfigH in Config.qml." : Wm.isLabwc ? LabwcConf.data.error : "Config file not found.\nSet Config.mangoConfig in Config.qml.")
                   : (card.needle !== "" ? "Nothing matches “" + card.needle + "”" : "No key bindings found in the config.")
         }
 

@@ -239,6 +239,7 @@ PanelWindow {
         // layout switcher: click = layout menu, right click / scroll = next layout
         BarItem {
             id: layoutItem
+            visible: !Wm.isLabwc          // labwc has no layouts
             Layout.leftMargin: 6
             label: "[" + (bar.mon.layout || "?") + "]"
             textColor: Theme.accentLight
@@ -531,7 +532,7 @@ PanelWindow {
         // keyboard layout (fr / ma): click = popup with the layouts, right click / wheel = next layout
         BarItem {
             id: kbItem
-            visible: Config.has("keyboard") && (Wm.isMango || XKb.name !== "")
+            visible: Config.has("keyboard") && (Wm.isMango || (Wm.isLabwc ? Labwc.kbName : XKb.name) !== "")
             icon: Theme.icKeyboard
             label: Wm.kbCode
             onClicked: mouse => {

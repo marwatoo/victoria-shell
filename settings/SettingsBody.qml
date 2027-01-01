@@ -12,7 +12,7 @@ import "pages"
 Item {
     id: win
     property real appear: 0
-    Component.onCompleted: { if (Session.isMango) MangoConf.refresh(); SettingsApp.query = ""; appear = 1; }
+    Component.onCompleted: { if (Session.isMango) MangoConf.refresh(); if (Session.isLabwc) LabwcConf.refresh(); SettingsApp.query = ""; appear = 1; }
     Behavior on appear { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
 
@@ -23,7 +23,7 @@ Item {
         { id: "appearance",    title: "Appearance",          group: "Shell",        icon: g(0xf03d8), kw: "theme colors colours dark light font wallpaper cursor accent radius background lock screen" },
         { id: "bar",           title: "Top bar",             group: "Shell",        icon: g(0xf056e), kw: "bar modules music equalizer widgets tray hide show weather cpu ram temperature network speed vpn" },
         { id: "dock",          title: "Dock",                group: "Shell",        icon: Theme.icApps, kw: "dock plank launcher pinned apps taskbar zoom autohide icons running" },
-        { id: "switcher",      title: "Alt+Tab",             group: "Shell",        icon: g(0xf0570), wm: "mango", kw: "alt tab switcher switch windows apps cycle group thumbnails icons cards" },
+        { id: "switcher",      title: "Alt+Tab",             group: "Shell",        icon: g(0xf0570), avail: Session.wayland, kw: "alt tab switcher switch windows apps cycle group thumbnails icons cards" },
         { id: "notifications", title: "Notifications",      group: "Shell",        icon: Theme.icBell, kw: "notify popup do not disturb dnd toast history mute" },
         { id: "network",       title: "Network",             group: "Connectivity", icon: g(0xf05a9), kw: "wifi wi-fi ethernet internet wireless connection" },
         { id: "bluetooth",     title: "Bluetooth",           group: "Connectivity", icon: Theme.icBt, kw: "bluetooth devices pair headset speaker" },
@@ -48,7 +48,16 @@ Item {
         { id: "dwmtags",       title: "Tags",                group: "dwm",          icon: g(0xf05b0), wm: "dwm", kw: "dwm tags workspaces rules floating windows" },
         { id: "dwmlayouts",    title: "Layouts",             group: "dwm",          icon: g(0xf0570), wm: "dwm", kw: "dwm layout tile dwindle monocle spiral i3 floating master stack mfact gaps border" },
         { id: "dwmshortcuts",  title: "Shortcuts",           group: "dwm",          icon: g(0xf0633), wm: "dwm", kw: "dwm keybindings hotkeys keys config.h rebuild shortcut mouse" },
-        { id: "startup",       title: "Startup",             group: Session.isDwm ? "dwm" : "MangoWC", icon: g(0xf0425), kw: "startup autostart boot login programs apps run exec-once autostart.sh start.sh nitrogen slstatus replaced" },
+        { id: "lwinput",       title: "Keyboard & Mouse", group: "Devices", icon: Theme.icKeyboard, wm: "labwc", kw: "labwc keyboard layout touchpad mouse tap cursor repeat" },
+        { id: "lwwindows",     title: "Windows & theme", group: "labwc", icon: g(0xf05b0), wm: "labwc", kw: "labwc gaps corner radius decorations focus theme font placement" },
+        { id: "lwworkspaces",  title: "Workspaces", group: "labwc", icon: g(0xf0570), wm: "labwc", kw: "labwc workspaces desktops names number" },
+        { id: "lwmenus",      title: "Menu", group: "labwc", icon: g(0xf0236), wm: "labwc", kw: "labwc menu right click add remove entries apps" },
+        { id: "lwrules",       title: "Window rules", group: "labwc", icon: g(0xf0236), wm: "labwc", kw: "labwc window rules app title" },
+        { id: "lwshortcuts",   title: "Shortcuts", group: "labwc", icon: g(0xf0633), wm: "labwc", kw: "labwc keybindings hotkeys keys rc.xml" },
+        { id: "lwshutdown",    title: "Shutdown", group: "labwc", icon: g(0xf0425), wm: "labwc", kw: "labwc shutdown quit exit logout commands" },
+        { id: "lwrc",          title: "rc.xml (advanced)", group: "labwc", icon: g(0xf0174), wm: "labwc", kw: "labwc rc.xml edit config file mouse bindings advanced" },
+        { id: "lwmenu",       title: "menu.xml (advanced)", group: "labwc", icon: g(0xf0174), wm: "labwc", kw: "labwc menu.xml right click root client menu edit" },
+        { id: "startup",       title: "Startup",             group: Session.isDwm ? "dwm" : Session.isLabwc ? "labwc" : "MangoWC", icon: g(0xf0425), kw: "startup autostart boot login programs apps run exec-once autostart.sh start.sh nitrogen slstatus replaced" },
         { id: "picom",         title: "Compositor",          group: "picom",        icon: g(0xf0379), wm: "dwm", kw: "picom blur shadow corners rounded fading opacity transparency vsync backend" },
         { id: "picomanim",     title: "Animations",          group: "picom",        icon: Theme.icPlay, wm: "dwm", kw: "picom animation slide fade zoom duration open close tag" },
         { id: "picomrules",    title: "Window rules",        group: "picom",        icon: g(0xf0236), wm: "dwm", kw: "picom rules window class blur shadow opacity per app" },
@@ -372,7 +381,7 @@ Item {
     // ---------------------------------------------------------------- reset this page
     // the shell settings each page owns (Settings.qml)
     readonly property var pageKeys: ({
-        appearance: ["barHeight", "fontFamily", "fontSize", "footFollowTheme", "footLive", "mangoFollowTheme", "radius", "theme", "themeAuto", "themeDay", "themeNight", "wallpaperDir", "wallpaperDuration", "wallpaperTransition"],
+        appearance: ["barHeight", "fontFamily", "fontSize", "footFollowTheme", "footLive", "labwcFollowTheme", "mangoFollowTheme", "radius", "theme", "themeAuto", "themeDay", "themeNight", "wallpaperDir", "wallpaperDuration", "wallpaperTransition"],
         bar: ["modulesOn", "modulesOff", "musicBar", "musicBars", "musicColor", "musicSpeed", "netspeedBits", "reloadToast", "tagDisplay", "tagIcons", "tagNames", "weatherCity", "weatherMinutes", "weatherUnits"],
         dock: ["dockEnabled", "dockMonitors", "dockPosition", "dockAlign", "dockHide", "dockReserve", "dockIconSize", "dockZoom", "dockZoomPct", "dockSpacing", "dockMargin", "dockOpacity", "dockLauncher", "dockShowRunning", "dockIndicators", "dockLabels", "dockBounce", "dockShowDelay", "dockHideDelay", "dockPinned", "dockPinnedInit", "dockApplets", "dockClockStyle"],
         switcher: ["switcherEnabled", "switcherStyle", "switcherCycle", "switcherGroup", "switcherDelay", "switcherThumbW"],
@@ -415,6 +424,7 @@ Item {
         windows: compWindows, animations: compAnimations, layouts: compLayouts,
         rules: compRules, shortcuts: compShortcuts,
         dwmtags: compDwmTags, dwmlayouts: compDwmLayouts, dwmshortcuts: compDwmShortcuts, startup: Session.isDwm ? compDwmStartup : compMangoStartup,
+        lwshutdown: compLwShutdown, lwmenus: compLwMenus, lwrc: compLwRc, lwmenu: compLwMenu, lwinput: compLwInput, lwwindows: compLwWindows, lwworkspaces: compLwWorkspaces, lwrules: compLwRules, lwshortcuts: compLwShortcuts,
         picom: compPicom, picomanim: compPicomAnim, picomrules: compPicomRules,
         system: compSystem, about: compAbout
     })
@@ -447,7 +457,16 @@ Item {
     Component { id: compDwmLayouts;    MwPageDwmLayouts {} }
     Component { id: compDwmShortcuts;  MwPageDwmShortcuts {} }
     Component { id: compDwmStartup;    MwPageDwmStartup {} }
+    Component { id: compLwShutdown;    MwPageMangoStartup { script: "shutdown" } }
+    Component { id: compLwMenus;       MwPageLabwcMenu {} }
+    Component { id: compLwRc;          MwPageLabwcFile { help: "Every labwc option can be set here (see man labwc-config)." } }
+    Component { id: compLwMenu;        MwPageLabwcFile { file: "menu.xml"; help: "The desktop menu (root-menu) and window menu (client-menu), see man labwc-menu." } }
     Component { id: compMangoStartup;  MwPageMangoStartup {} }
+    Component { id: compLwInput; MwPageLabwcInput {} }
+    Component { id: compLwWindows; MwPageLabwcWindows {} }
+    Component { id: compLwWorkspaces; MwPageLabwcWorkspaces {} }
+    Component { id: compLwRules; MwPageLabwcRules {} }
+    Component { id: compLwShortcuts; MwPageLabwcShortcuts {} }
     Component { id: compPicom;         MwPagePicom {} }
     Component { id: compPicomAnim;     MwPagePicomAnimations {} }
     Component { id: compPicomRules;    MwPagePicomRules {} }

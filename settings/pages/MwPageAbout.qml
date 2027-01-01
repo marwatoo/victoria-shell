@@ -14,7 +14,7 @@ MwPage {
     readonly property string report: [
         Marwatu.title,
         "OS: " + (info.os || ""), "Kernel: " + (info.kernel || ""), "Host: " + (info.host || ""),
-        (Wm.isDwm ? "dwm: " + (info.dwm || "") : "mango: " + (info.mango || "")), "Quickshell: " + (info.qs || ""),
+        (Wm.isDwm ? "dwm: " + (info.dwm || "") : (Wm.isLabwc ? "labwc" : "mango: " + (info.mango || ""))), "Quickshell: " + (info.qs || ""),
         "CPU: " + (info.cpu || ""), "Memory: " + (info.mem || ""), "Session: " + (info.session || "")
     ].join("\n")
 
@@ -126,7 +126,7 @@ MwPage {
         title: "Shell"
 
         MwInfoRow { title: "Victoria Shell"; value: Marwatu.edition !== "" ? Marwatu.edition : Marwatu.version }
-        MwInfoRow { title: "Window manager"; value: Wm.isDwm ? (page.info.dwm ? page.info.dwm + " (X11)" : "dwm (X11)") : (page.info.mango || "…") }
+        MwInfoRow { title: "Window manager"; value: Wm.isDwm ? (page.info.dwm ? page.info.dwm + " (X11)" : "dwm (X11)") : Wm.isLabwc ? "labwc (Wayland)" : (page.info.mango || "…") }
         MwInfoRow { title: "Quickshell"; value: page.info.qs || "…" }
         MwInfoRow { title: "Session"; value: page.info.session || "…" }
         MwInfoRow { title: "Theme"; value: Theme.pal.name }

@@ -16,10 +16,12 @@ Singleton {
     // ---- mango (Wayland)
     readonly property var requiredMango: ["mmsg", "nmcli", "notify-send", "wl-copy", "wl-paste", "grim", "wlsunset"]
     readonly property var optionalMango: ["swappy", "wf-recorder", "wlrctl", "wtype", "openssl"]
+    // ---- labwc (Wayland)
+    readonly property var requiredLabwc: ["labwc", "python3", "nmcli", "notify-send", "wl-copy", "wl-paste", "grim", "wlsunset"]
     // ---- both
     readonly property var optionalCommon: ["brightnessctl", "systemctl", "loginctl", "powerprofilesctl", "upower", "bluetoothctl", "wpctl", "xdg-open", "curl", "sqlite3", "celluloid", "yt-dlp", "ffmpeg", "ffprobe", "dbus-monitor", "systemd-inhibit"]
 
-    readonly property var required: Session.isDwm ? requiredDwm : requiredMango
+    readonly property var required: Session.isDwm ? requiredDwm : Session.isLabwc ? requiredLabwc : requiredMango
     readonly property var optional: (Session.isDwm ? optionalDwm : optionalMango).concat(optionalCommon)
 
     // screen lockers that can stand in for the built-in lock screen

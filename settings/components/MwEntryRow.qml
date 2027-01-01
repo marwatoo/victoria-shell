@@ -13,6 +13,7 @@ MwRow {
     property bool commitOnFocusOut: true
     property bool autoFocus: false
     signal accepted(string value)
+    signal edited(string value)          // on every keystroke
 
     function focusField() { input.forceActiveFocus(); }
     function clear() { input.text = ""; }
@@ -38,6 +39,7 @@ MwRow {
             color: Theme.fg
             selectionColor: Theme.accent
             font.family: Theme.font; font.pixelSize: Theme.fontSize - 1
+            onTextEdited: row.edited(text)
             onAccepted: if (!row.commitOnFocusOut) row.accepted(text)
             onEditingFinished: if (row.commitOnFocusOut && text !== row.text) row.accepted(text)
         }

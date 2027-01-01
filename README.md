@@ -68,7 +68,7 @@ sudo apt install network-manager libnotify-bin wl-clipboard grim slurp wlsunset 
 sudo apt install brightnessctl power-profiles-daemon upower bluez wireplumber \
     xdg-utils curl sqlite3 dbus-bin openssl librsvg2-bin imagemagick \
     swappy wf-recorder wlrctl wtype ydotool \
-    yt-dlp ffmpeg celluloid
+    yt-dlp ffmpeg celluloid kdeconnect swaybg zenity
 ```
 
 | Package | Enables |
@@ -87,6 +87,8 @@ sudo apt install brightnessctl power-profiles-daemon upower bluez wireplumber \
 | `wf-recorder` | screen recording |
 | `wlrctl`, `wtype`, `ydotool` | touchpad and keyboard for the remote control and KDE Connect |
 | `yt-dlp`, `ffmpeg`, `celluloid` | YouTube card, downloader, converter and playback |
+| `kdeconnect` | phone integration |
+| `swaybg`, `zenity` | wallpaper; file dialogs for KDE Connect and LocalSend |
 
 `systemctl`, `loginctl` and `systemd-inhibit` come with `systemd`, which is already installed.
 
@@ -136,10 +138,10 @@ sudo dnf install quickshell NetworkManager libnotify wl-clipboard grim slurp wls
 sudo dnf install brightnessctl power-profiles-daemon upower bluez wireplumber \
     xdg-utils curl sqlite dbus-tools openssl librsvg2-tools ImageMagick \
     swappy wf-recorder wlrctl wtype ydotool \
-    yt-dlp ffmpeg-free celluloid
+    yt-dlp ffmpeg-free celluloid kdeconnect-kde swaybg zenity
 ```
 
-The package names differ from Debian in a few places: `sqlite` (not `sqlite3`), `dbus-tools`, `librsvg2-tools`, `ImageMagick`. Fedora's `ffmpeg-free` has fewer codecs; enable [RPM Fusion](https://rpmfusion.org) and run `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` for the full build.
+The package names differ from Debian in a few places: `sqlite` (not `sqlite3`), `dbus-tools`, `librsvg2-tools`, `ImageMagick`, `kdeconnect-kde`. Fedora's `ffmpeg-free` has fewer codecs; enable [RPM Fusion](https://rpmfusion.org) and run `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` for the full build.
 
 ### 4. A Nerd Font
 
@@ -283,3 +285,19 @@ Channels that need a user agent or referrer open in mpv. Player keys: Space, arr
 ## Known gaps
 - Mango's Wayland dock is now the dwm one (two anchors plus an explicit size) rather than mango-bar's stretched surface.
 - `./lint.sh` needs `qmllint` (Qt 6 declarative tools). Run it first.
+
+## labwc
+
+Needs Quickshell 0.3+ (for `Quickshell.WindowManager`) and a labwc with ext-workspace support.
+
+    cp ~/.config/labwc/rc.xml ~/.config/labwc/rc.xml.mine   # keep your own files first
+    cp labwc/* ~/.config/labwc/
+
+The shell detects labwc from `LABWC_PID` (`VICTORIA_WM=labwc` forces it). Settings has pages for keyboard
+and mouse, windows and theme, workspaces, window rules, shortcuts, startup and shutdown, plus
+a point-and-click Menu page,
+and raw editors for rc.xml and menu.xml.
+
+Not available under labwc: layouts, moving a window from the bar, window counts on workspaces,
+switching layouts from the bar (the indicator needs labwc 0.8.2+), and the labwc pages in the phone remote.
+

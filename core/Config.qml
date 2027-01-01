@@ -57,7 +57,7 @@ Singleton {
     //   dwm:   all the tags of dwm (`tags[]` in config.h)
     //   mango: mango reports the tags it has; the bar shows this many
     readonly property int mangoTagCount: 12
-    readonly property int tagCount: Session.isDwm ? Dwm.tagCount : mangoTagCount
+    readonly property int tagCount: Session.isDwm ? Dwm.tagCount : Session.isLabwc ? Labwc.count : mangoTagCount
 
     // ---- tags: labels shown instead of the Nerd Font icons (empty list = use the icons)
     // e.g. ["1","2","3","4","5","6","7","8","9"]  - handy when no Nerd Font v3 is installed

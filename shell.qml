@@ -19,7 +19,7 @@ import "wm"
 // are picked below: X11 uses the *X11 windows, Wayland the *Wayland ones, and the contents are shared.
 ShellRoot {
     // singletons are created on first use: refer to the ones nothing else uses so they start
-    Scope { property var started: [Wm.ready, Session.isDwm ? Dwm.online : MangoTheme.ready, Session.isDwm ? XKb.index : Mango.kbName, Picom.loaded, Deps.missing, FootTheme.ready, StTheme.ready, MicroTheme.ready, Clean.ready, Osd.ready, Browsers.list, Settings.loaded, LocalSend.up, Wallpaper.dir, Updates.count, Remote.up, Lock.ready, Icons.scanned, ThemeSchedule.active, Dock.ready, Switcher.ready] }
+    Scope { property var started: [Wm.ready, Session.isDwm ? Dwm.online : Session.isLabwc ? LabwcTheme.ready : MangoTheme.ready, Session.isDwm ? XKb.index : Mango.kbName, Picom.loaded, Deps.missing, FootTheme.ready, StTheme.ready, MicroTheme.ready, Clean.ready, Osd.ready, Browsers.list, Settings.loaded, LocalSend.up, Wallpaper.dir, Updates.count, Remote.up, Lock.ready, Icons.scanned, ThemeSchedule.active, Dock.ready, Switcher.ready] }
 
     // one bar per monitor
     Variants {

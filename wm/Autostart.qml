@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../core"
 
 // Reads and edits  ~/.config/mango/autostart.sh  (the script your config.mango starts with exec-once, or exec_once on mango 0.18+).
 //
@@ -15,7 +16,13 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property string path: Quickshell.env("HOME") + "/.config/mango/autostart.sh"
+    // "autostart", or (labwc only) "shutdown": the script labwc runs while quitting
+    property string script: "autostart"
+    readonly property bool quitting: Session.isLabwc && script === "shutdown"
+    onPathChanged: { loaded = false; missing = false; lines = []; }
+
+    readonly property string path: Session.isLabwc ? (LabwcConf.data.dir || Quickshell.env("HOME") + "/.config/labwc") + "/" + script
+                                                      : Quickshell.env("HOME") + "/.config/mango/autostart.sh"
     readonly property string offMark: "#[off]"
 
     property bool loaded: false
@@ -86,12 +93,13 @@ Singleton {
     }
     function add(cmd) {
         let c = cmd.trim();
-        if (c === "") return false;
-        if (!/&\s*$/.test(c)) c += " &";
+        if (!loaded || c === "") return false;
+        // quit commands run in the foreground, so they finish before the session ends
+        if (!quitting && !/&\s*$/.test(c)) c += " &";
         if (entries.some(e => label(e.cmd) === label(c))) return false;
         const l = lines.slice();
         while (l.length > 0 && l[l.length - 1].trim() === "") l.pop();
-        if (l.length === 0) l.push("#!/bin/bash");
+        if (l.length === 0) l.push(Session.isLabwc ? "#!/bin/sh" : "#!/bin/bash");
         l.push(c);
         save(l);
         return true;

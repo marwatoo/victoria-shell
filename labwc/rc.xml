@@ -1,0 +1,124 @@
+<?xml version="1.0" ?><!-- Example for Victoria Shell. Copy this folder's files to ~/.config/labwc/ --><labwc_config>
+  <core>
+    <gap>8</gap>
+  </core>
+  <theme>
+    <name/>
+    <cornerRadius>8</cornerRadius>
+    <font name="sans" size="10"/>
+  </theme>
+  <desktops number="5">
+    <names>
+      <name>1</name>
+      <name>2</name>
+      <name>3</name>
+      <name>4</name>
+      <name>5</name>
+    </names>
+  </desktops>
+  <keyboard>
+    <default/>
+    <keybind key="W-Return">
+      <action name="Execute" command="foot"/>
+    </keybind>
+    <keybind key="W-q">
+      <action name="Execute" command="qs -c victoria-shell ipc call launcher toggle"/>
+    </keybind>
+    <keybind key="W-Escape">
+      <action name="Execute" command="qs -c victoria-shell ipc call power toggle"/>
+    </keybind>
+    <keybind key="W-n">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle notifs"/>
+    </keybind>
+    <keybind key="W-period">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle emoji"/>
+    </keybind>
+    <keybind key="W-b">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle browsers"/>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle files"/>
+    </keybind>
+    <keybind key="W-C-v">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle yt"/>
+    </keybind>
+    <keybind key="W-A-v">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle ytdl"/>
+    </keybind>
+    <keybind key="W-F1">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle hotkeys"/>
+    </keybind>
+    <keybind key="W-w">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle wallpaper"/>
+    </keybind>
+    <keybind key="W-comma">
+      <action name="Execute" command="qs -c victoria-shell ipc call panel toggle settings"/>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="qs -c victoria-shell ipc call screenshot region"/>
+    </keybind>
+    <keybind key="XF86_AudioRaiseVolume">
+      <action name="Execute" command="qs -c victoria-shell ipc call audio up"/>
+    </keybind>
+    <keybind key="XF86_AudioLowerVolume">
+      <action name="Execute" command="qs -c victoria-shell ipc call audio down"/>
+    </keybind>
+    <keybind key="XF86_AudioMute">
+      <action name="Execute" command="qs -c victoria-shell ipc call audio mute"/>
+    </keybind>
+    <keybind key="XF86_AudioMicMute">
+      <action name="Execute" command="qs -c victoria-shell ipc call audio micmute"/>
+    </keybind>
+    <keybind key="XF86_MonBrightnessUp">
+      <action name="Execute" command="qs -c victoria-shell ipc call brightness up"/>
+    </keybind>
+    <keybind key="XF86_MonBrightnessDown">
+      <action name="Execute" command="qs -c victoria-shell ipc call brightness down"/>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="Execute" command="qs -c victoria-shell ipc call switcher next"/>
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="Execute" command="qs -c victoria-shell ipc call switcher prev"/>
+    </keybind>
+    <keybind key="A-grave">
+      <action name="Execute" command="qs -c victoria-shell ipc call switcher nextwindow"/>
+    </keybind>
+    <keybind key="A-S-grave">
+      <action name="Execute" command="qs -c victoria-shell ipc call switcher prevwindow"/>
+    </keybind>
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1"/>
+    </keybind>
+    <keybind key="W-S-1">
+      <action name="SendToDesktop" to="1"/>
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2"/>
+    </keybind>
+    <keybind key="W-S-2">
+      <action name="SendToDesktop" to="2"/>
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3"/>
+    </keybind>
+    <keybind key="W-S-3">
+      <action name="SendToDesktop" to="3"/>
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4"/>
+    </keybind>
+    <keybind key="W-S-4">
+      <action name="SendToDesktop" to="4"/>
+    </keybind>
+    <keybind key="W-5">
+      <action name="GoToDesktop" to="5"/>
+    </keybind>
+    <keybind key="W-S-5">
+      <action name="SendToDesktop" to="5"/>
+    </keybind>
+  </keyboard>
+  <mouse>
+    <default/>
+  </mouse>
+</labwc_config>

@@ -1,0 +1,2 @@
+# Victoria Shell draws the bar, notifications and wallpaper: don't also start waybar, mako or swaybg.
+qs -c victoria-shell >/dev/null 2>&1 &

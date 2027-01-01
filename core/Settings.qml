@@ -37,6 +37,7 @@ Singleton {
     property int fontSize: 14
     property int radius: 6
     property int barHeight: 36
+    property bool labwcFollowTheme: true      // LabwcTheme writes a block of themerc-override (labwc only)
     property bool mangoFollowTheme: true      // MangoTheme writes theme.conf from the theme (mango only)
     property bool footFollowTheme: true       // FootTheme writes ~/.config/foot/theme.ini from the theme
     property bool footLive: true              // ... and recolours terminals that are already open
@@ -204,7 +205,7 @@ Singleton {
     readonly property var keys: ["theme", "modulesOff", "modulesOn", "musicBar", "musicBars", "musicSpeed", "musicColor", "powerAuto",
                                  "powerPlugged", "powerBattery", "powerLow", "updatesOn", "updatesHours", "reloadToast",
                                  "clipImages", "wallpaper",
-                                 "fontFamily", "fontSize", "radius", "barHeight", "mangoFollowTheme", "footFollowTheme", "footLive",
+                                 "fontFamily", "fontSize", "radius", "barHeight", "mangoFollowTheme", "labwcFollowTheme", "footFollowTheme", "footLive",
                                  "stFollowTheme", "microFollowTheme", "barTranslucent", "barOpacity", "cardMode", "cardOpacity", "cleanCoreStartup",
                                  "clock24", "clockSeconds", "dateFormat", "weekStart", "volumeStep",
                                  "dndSchedule", "dndFrom", "dndTo", "notifGroup", "lockNotifs", "lockNotifNames", "lockShowMedia", "lockShowBattery",

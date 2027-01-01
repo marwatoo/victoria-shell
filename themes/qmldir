@@ -2,3 +2,4 @@ singleton FootTheme FootTheme.qml
 singleton MicroTheme MicroTheme.qml
 singleton StTheme StTheme.qml
 singleton MangoTheme MangoTheme.qml
+singleton LabwcTheme LabwcTheme.qml
